@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBuy Sign in</title>
+    <link rel="stylesheet" href="style-signin.css">
+</head>
+
+<body>
+    <div class="container">
+        <form class="form" id="loginForm">
+            <div class="logo">
+                <img src="images/quickbuy_logo.png" alt="Logo">
+            </div>
+
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to continue</p>
+
+            <label for="email">Email Address</label>
+            <div class="email-group">
+
+                <input type="text" id="email" placeholder="Enter your email" autocomplete="email" required>
+                <select id="domain">
+                    <option value="@gmail.com">@gmail.com</option>
+                    <option value="@yahoo.com">@yahoo.com</option>
+                    <option value="@icloud.com">@icloud.com</option>
+                    <option value="@outlook.com">@outlook.com</option>
+                    <option value="@hotmail.com">@hotmail.com</option>
+                </select>
+            </div>
+            <p id="errorMessage"></p>
+
+            <button type="submit" class="submit-btn">
+                Sign In
+            </button>
+
+            <div class="register">
+                <span>Don't have an account?</span>
+                <a href="index-register.html">Register</a>
+            </div>
+        </form>
+    </div>
+    <script src="index-signin.js"></script>
+</body>
+</html>

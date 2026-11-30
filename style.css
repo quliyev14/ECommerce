@@ -85,12 +85,20 @@ header {
     transform: translateY(-5px);
 }
 
+#account:hover {
+    transform: translateY(-5px);
+}
+
+#account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--button);
+}
 
 /* header-right */
-
-
-
-
 
 
 /* header-left */
@@ -104,9 +112,6 @@ header {
 }
 
 /* header-left */
-
-
-
 
 
 /* catolog-container */
@@ -248,3 +253,155 @@ svg {
 }
 
 /* Images left and right */
+
+
+
+
+
+
+
+
+
+
+
+.products-container {
+    width: 90%;
+    margin: 50px auto;
+}
+
+.products-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Product Card */
+
+.product-card {
+    position: relative;
+    background-color: #1e1e1e;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: rotate(2deg);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.08);
+    border-color: #666;
+}
+
+/* Product Image */
+
+.product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+    background-color: #f5f5f5;
+}
+
+/* Product Information */
+
+.product-info {
+    padding-top: 15px;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+    color: white;
+}
+
+
+
+.product-info p {
+    font-size: 21px;
+    font-weight: 700;
+    color: #d4af37;
+    margin-top: 8px;
+}
+
+/* Hover Actions */
+
+.product-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+}
+
+.product-card:hover .product-actions,
+.product-card:focus-within .product-actions {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Add Basket Button */
+
+.add-basket {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-basket:hover {
+    background-color: #ccc;
+}
+
+/* Favorite Button */
+
+.favorite-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: transparent;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+    background-color: #e63946;
+    border-color: #e63946;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .products-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .products-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .products-list {
+        grid-template-columns: 1fr;
+    }
+}

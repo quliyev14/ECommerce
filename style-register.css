@@ -1,0 +1,141 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b0b;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form {
+    width: 100%;
+    max-width: 430px;
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    padding: 35px;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.form h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.form label {
+    display: block;
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 9px;
+    margin-top: 20px;
+}
+
+.form input {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form input:focus {
+    border-color: rgb(211, 0, 0);
+    box-shadow: 0 0 0 3px rgba(211, 0, 0, 0.1);
+}
+
+.form input::placeholder {
+    color: #777;
+}
+
+/* Email Group */
+
+.email-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.email-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.send-btn {
+    padding: 13px 12px;
+    background: #303030;
+    border: 1px solid #555;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: rgb(211, 0, 0);
+}
+
+/* Complete Registration */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 30px;
+    background: rgb(211, 0, 0);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #a90000;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 450px) {
+    .form {
+        padding: 25px 20px;
+    }
+
+    .form h2 {
+        font-size: 22px;
+    }
+
+    .send-btn {
+        padding: 13px 9px;
+        font-size: 12px;
+    }
+}

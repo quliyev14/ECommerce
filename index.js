@@ -70,7 +70,7 @@ setInterval(() => {
 
 
 
-let images = ['ecommerce.png','kontak1.png','kontak2.png','kontak3.png','kontak4.png'];
+let images = ['ecommerce.png', 'kontak1.png', 'kontak2.png', 'kontak3.png', 'kontak4.png'];
 
 let myimage = document.querySelector("#myimg");
 
@@ -143,16 +143,14 @@ function Slide() {
             myimage.classList.add("animate__lightSpeedOutLeft");
             setTimeout(() => {
                 right();
-            }, 1000);
+            }, 500);
         }
         else {
             myimage.classList.add("animate__lightSpeedInRight");
             myimage.classList.remove("animate__lightSpeedOutLeft");
         }
-
         hasAdded = !hasAdded;
-    }, 2000);
-
+    }, 1000);
 }
 
 var clear;
@@ -163,3 +161,106 @@ function MouseMove() {
 function MouseOut() {
     Slide();
 }
+
+
+
+
+
+
+
+
+
+
+
+
+// product list
+const products = [
+    {
+        id: 1,
+        name: "Nike Shoes",
+        price: 89.99,
+        image: "samsung-s-26.png"
+    }
+    //,
+    // {
+    //     id: 2,
+    //     name: "Adidas Shoes",
+    //     price: 99.99,
+    //     image: "quickbuy_logo.png"
+    // },
+    // {
+    //     id: 3,
+    //     name: "Puma Shoes",
+    //     price: 79.99,
+    //     image: "quickbuy_icon.png"
+    // },
+    // {
+    //     id: 4,
+    //     name: "New Balance",
+    //     price: 109.99,
+    //     image: "quickbuy_logo.png"
+    // }
+];
+
+const container = document.querySelector("#products");
+
+products.forEach(product => {
+
+    // Main Card
+    const card = document.createElement("div");
+    card.classList.add("product-card");
+
+    // Image
+    const img = document.createElement("img");
+    img.src = `images/${product.image}`;
+    img.alt = product.name;
+
+    // Product Info
+    const info = document.createElement("div");
+    info.classList.add("product-info");
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = `$${product.price}`;
+
+    info.append(name, price);
+
+    // Action Buttons
+    const actions = document.createElement("div");
+    actions.classList.add("product-actions");
+
+    const basketBtn = document.createElement("button");
+    basketBtn.classList.add("add-basket");
+    basketBtn.textContent = "Add to Basket";
+    basketBtn.type = "button";
+
+    const favoriteBtn = document.createElement("button");
+    favoriteBtn.classList.add("favorite-btn");
+    favoriteBtn.textContent = "♡";
+    favoriteBtn.type = "button";
+    favoriteBtn.setAttribute("aria-label", "Add to favorites");
+    favoriteBtn.setAttribute("aria-pressed", "false");
+
+    // Favorite Toggle
+    favoriteBtn.addEventListener("click", () => {
+        const active = favoriteBtn.classList.toggle("active");
+
+        favoriteBtn.textContent = active ? "♥" : "♡";
+        favoriteBtn.setAttribute("aria-pressed", active);
+    });
+
+    // Basket Button
+    basketBtn.addEventListener("click", () => {
+        basketBtn.textContent = "Added ✓";
+    });
+
+    actions.append(basketBtn, favoriteBtn);
+
+    // Add everything to Card
+    card.append(img, info, actions);
+
+    // Add Card to Container
+    container.appendChild(card);
+});
