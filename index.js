@@ -70,7 +70,7 @@ setInterval(() => {
 
 
 
-let images = ['sarah-b-H7u88py0YSc-unsplash (1).png','kontak1.png','kontak2.png','kontak3.png','kontak4.png'];
+let images = ['ecommerce.png','kontak1.png','kontak2.png','kontak3.png','kontak4.png'];
 
 let myimage = document.querySelector("#myimg");
 
