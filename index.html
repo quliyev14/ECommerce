@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ECommerce</title>
+    <title>QuickBuy</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/quickbuy_icon.png">
 </head>
 
 <body>
-
     <div class="container">
         <header class="header">
             <div class="header-left">
@@ -54,6 +54,26 @@
             </div>
         </header>
     </div>
+
+
+
+
+
+    <section class="section-container" onmousemove="MouseMove()" onmouseout="MouseOut()">
+        <i id="left" onclick="left()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="rgb(255,255,255)" d="m14 17l-5-5l5-5z" />
+            </svg>
+        </i>
+        <img class="animate__animated animate__bounce animate__lightSpeedInRight" src="images/1.jpg" id="myimg">
+        <i id="right" onclick="right()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="rgb(255,255,255)" d="M10 17V7l5 5z" />
+            </svg>
+        </i>
+    </section>
 
 
 
