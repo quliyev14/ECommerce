@@ -243,7 +243,6 @@ products.forEach(product => {
     favoriteBtn.setAttribute("aria-label", "Add to favorites");
     favoriteBtn.setAttribute("aria-pressed", "false");
 
-    // Favorite Toggle
     favoriteBtn.addEventListener("click", () => {
         const active = favoriteBtn.classList.toggle("active");
 
@@ -251,16 +250,136 @@ products.forEach(product => {
         favoriteBtn.setAttribute("aria-pressed", active);
     });
 
-    // Basket Button
     basketBtn.addEventListener("click", () => {
         basketBtn.textContent = "Added ✓";
     });
 
     actions.append(basketBtn, favoriteBtn);
 
-    // Add everything to Card
     card.append(img, info, actions);
 
-    // Add Card to Container
     container.appendChild(card);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//catalog button 
+// Catalog data: category → group → product types
+const CATALOG = {
+    "Electronics": {
+        "TVs": ["Smart TVs", "OLED", "4K", "Projectors"],
+        "Audio": ["Headphones", "Speakers", "Soundbars", "Microphones"],
+        "Cameras": ["Action cameras", "Mirrorless", "Webcams"],
+        "Smart home": ["Smart plugs", "Security cameras", "Robot vacuums"],
+    },
+    "Phone": {
+        "Smartphones": ["Apple", "Samsung", "Xiaomi", "Honor"],
+        "Accessories": ["Cases", "Chargers", "Screen protectors", "Power banks"],
+        "Wearables": ["Smartwatches", "Fitness bands", "Air pods"],
+        "Tablets": ["iPad", "Android tablets", "Tablet cases"],
+    },
+    "Computer & PC": {
+        "Laptops": ["Gaming", "Ultrabooks", "Business", "Chromebooks"],
+        "Desktops": ["Gaming PCs", "All-in-one", "Mini PCs"],
+        "Components": ["Processors", "Graphics cards", "RAM", "SSD & HDD"],
+        "Peripherals": ["Monitors", "Keyboards", "Mice", "Printers"],
+    },
+};
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+customElements.define("catalog-menu", class extends HTMLElement {
+    connectedCallback() {
+        this.style.display = "contents";
+        const btn = this.querySelector("button"); // your own "Catalog" button
+        const names = Object.keys(CATALOG);
+        const list = el("ul", { className: "cm-list" }, ...names.map(n => el("li", {}, el("button", { type: "button" }, n))));
+        const sub = el("div", { className: "cm-sub" });
+        const panel = el("nav", { className: "cm-panel", hidden: true }, list, sub);
+        const overlay = el("div", { className: "cm-overlay", hidden: true });
+
+        const show = name => {
+            list.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.textContent === name));
+            sub.replaceChildren(el("h2", {}, name), el("div", { className: "cm-grid" },
+                ...Object.entries(CATALOG[name]).map(([group, items]) =>
+                    el("div", {}, el("h3", {}, group), el("ul", {}, ...items.map(t => el("li", {}, el("a", { href: "#" }, t))))))));
+        };
+        const setOpen = open => {
+            if (open) { panel.style.top = btn.getBoundingClientRect().bottom + 8 + "px"; show(names[0]); }
+            panel.hidden = overlay.hidden = !open;
+            btn.setAttribute("aria-expanded", open);
+        };
+
+        ["mouseover", "click", "focusin"].forEach(type =>
+            list.addEventListener(type, e => { const b = e.target.closest("button"); if (b) show(b.textContent); }));
+        btn.addEventListener("click", () => setOpen(panel.hidden));
+        overlay.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", e => e.key === "Escape" && setOpen(false));
+
+        this.append(overlay, panel);
+    }
 });

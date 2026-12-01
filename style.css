@@ -7,11 +7,15 @@
 
 }
 
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: #f6f7f9;
     background-color: var(--default-background-color);
-    /*new*/
 }
+
+
 
 
 :root {
@@ -41,11 +45,7 @@ header {
     border-bottom: 1px solid #e2e5e9;
     padding: 0 2.5%;
 }
-
 /* container */
-
-
-
 
 /* header-right */
 .header-right {
@@ -54,7 +54,6 @@ header {
     gap: 14px;
     margin-left: auto;
 }
-
 
 .header-right button {
     color: var(--button);
@@ -130,9 +129,9 @@ header {
     transition: all 0.3s ease;
 }
 
-#catalog:hover {
+/* #catalog:hover {
     transform: translateY(-5px);
-}
+} */
 
 /* catolog-container */
 
@@ -289,7 +288,7 @@ svg {
 }
 
 .product-card:hover {
-    transform: rotate(2deg);
+    transform: translateY(2deg);
     box-shadow: 0 8px 25px rgba(255, 255, 255, 0.08);
     border-color: #666;
 }
@@ -403,5 +402,208 @@ svg {
 @media (max-width: 450px) {
     .products-list {
         grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Kataloq menyusu: bütün class-lar "cm-" ilə başlayır ki, style.css ilə toqquşmasın */
+.cm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(20, 28, 40, .4);
+}
+
+.cm-panel {
+    --cm-accent: #0b6e4f;
+    --cm-soft: #e6f3ee;
+    --cm-line: #e4e8ef;
+    --cm-muted: #6b7587;
+    position: fixed;
+    z-index: 1000;
+    left: 24px;
+    right: 24px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: min(420px, 70vh);
+    background: #fff;
+    color: #1c2330;
+    font-family: "Inter", system-ui, sans-serif;
+    border: 1px solid var(--cm-line);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(20, 28, 40, .18);
+    overflow: hidden;
+    animation: cm-open .2s ease-out;
+}
+
+.cm-overlay[hidden],
+.cm-panel[hidden] {
+    display: none;
+}
+
+@keyframes cm-open {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+.cm-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cm-list {
+    padding: 8px;
+    overflow-y: auto;
+    background: #fafbfc;
+    border-right: 1px solid var(--cm-line);
+}
+
+.cm-list button {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cm-list button:hover,
+.cm-list button.active {
+    background: var(--cm-soft);
+    color: var(--cm-accent);
+    font-weight: 600;
+}
+
+.cm-list button:focus-visible,
+.cm-panel a:focus-visible {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+}
+
+.cm-sub {
+    padding: 24px 28px;
+    overflow-y: auto;
+}
+
+.cm-sub h2 {
+    margin: 0 0 18px;
+    font-size: 1.25rem;
+}
+
+.cm-grid {
+    display: grid;
+    gap: 22px 28px;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.cm-grid h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.cm-grid a {
+    display: block;
+    padding: 4px 0;
+    color: var(--cm-muted);
+    text-decoration: none;
+}
+
+.cm-grid a:hover {
+    color: var(--cm-accent);
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .cm-panel {
+        left: 8px;
+        right: 8px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 34% 1fr;
+        height: 75vh;
+    }
+
+    .cm-list {
+        border-right: 0;
+        border-bottom: 1px solid var(--cm-line);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-panel {
+        animation: none;
     }
 }

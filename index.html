@@ -10,8 +10,7 @@
 </head>
 
 <body>
-    <!-- header container -->
-    <div class="container">
+      <div class="container">
         <header class="header">
             <div class="header-left">
                 <a href="https://youtube.com" id="header-left" style="color: navy;" title="Quick buy">
@@ -20,7 +19,9 @@
             </div>
 
             <div class="catalog-container">
-                <button id="catalog" title="catalog" style="font-family: 'Inter', sans-serif;">Catalog</button>
+                <catalog-menu>
+                    <button id="catalog" title="catalog" aria-expanded="false" style="font-family: 'Inter', sans-serif;">Catalog</button>
+                </catalog-menu>
             </div>
 
             <div class="search-container">
@@ -73,13 +74,10 @@
     </section>
 
 
-
-
     <!-- product list -->
     <section class="products-container">
         <div class="products-list" id="products"></div>
     </section>
-
 
 
 
