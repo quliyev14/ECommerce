@@ -1,0 +1,114 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "iPhone 18 Pro Max",
+      "brand": "Apple",
+      "category": "Smartphone",
+      "price": 1399,
+      "currency": "USD",
+      "image": "images/iphone-18-pro-max.png",
+      "inStock": true,
+      "features": {
+        "display": "6.9-inch OLED",
+        "processor": "A18 Pro",
+        "ram": "8GB",
+        "storage": "256GB",
+        "camera": "48MP + 48MP + 12MP",
+        "battery": "4685 mAh",
+        "os": "iOS 18"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Samsung Galaxy S26 Ultra",
+      "brand": "Samsung",
+      "category": "Smartphone",
+      "price": 1299,
+      "currency": "USD",
+      "image": "images/samsung-s-26-ultra.png",
+      "inStock": true,
+      "features": {
+        "display": "6.9-inch Dynamic AMOLED 2X",
+        "processor": "Snapdragon 8 Elite",
+        "ram": "12GB",
+        "storage": "256GB",
+        "camera": "200MP + 50MP + 50MP + 10MP",
+        "battery": "5000 mAh",
+        "os": "Android 15"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Samsung Galaxy S26+",
+      "brand": "Google",
+      "category": "Smartphone",
+      "price": 1099,
+      "currency": "USD",
+      "image": "images/samsung-s-26-plus.png",
+      "inStock": true,
+      "features": {
+        "display": "6.8-inch LTPO OLED",
+        "processor": "Google Tensor G4",
+        "ram": "16GB",
+        "storage": "256GB",
+        "camera": "50MP + 48MP + 48MP",
+        "battery": "5060 mAh",
+        "os": "Android 14"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Samsung Galaxy S26",
+      "brand": "Apple",
+      "category": "Laptop",
+      "price": 1599,
+      "currency": "USD",
+      "image": "images/samsung-s-26.png",
+      "inStock": true,
+      "features": {
+        "display": "14.2-inch Liquid Retina XDR",
+        "processor": "Apple M4",
+        "ram": "16GB",
+        "storage": "512GB SSD",
+        "battery": "Up to 24 hours",
+        "os": "macOS"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Iphone 17 Pro Max",
+      "brand": "Dell",
+      "category": "Laptop",
+      "price": 1499,
+      "currency": "USD",
+      "image": "images/iphone-17-pro-max.png",
+      "inStock": true,
+      "features": {
+        "display": "15.6-inch OLED",
+        "processor": "Intel Core i7",
+        "ram": "16GB",
+        "storage": "1TB SSD",
+        "graphics": "NVIDIA RTX",
+        "os": "Windows 11"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Iphone 18 Pro",
+      "brand": "Sony",
+      "category": "Headphones",
+      "price": 349,
+      "currency": "USD",
+      "image": "images/iphone-18-pro.png",
+      "inStock": true,
+      "features": {
+        "type": "Wireless",
+        "noiseCancellation": true,
+        "battery": "30 hours",
+        "connectivity": "Bluetooth 5.2",
+        "microphone": true
+      }
+    }
+  ]
+}

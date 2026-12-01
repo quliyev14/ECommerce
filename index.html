@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">    <title>QuickBuy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">
+    <title>QuickBuy</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="images/quickbuy_icon.png">
 </head>
@@ -12,7 +13,7 @@
     <div class="container">
         <header class="header">
             <div class="header-left">
-                <a href="https://youtube.com" id="header-left" style="color: navy;" title="Quick buy">
+                <a href="index.html" id="header-left" style="color: navy;" title="Quick buy">
                     <img src="images/quickbuy_logo.png" alt="quickbuy">
                 </a>
             </div>
@@ -24,8 +25,10 @@
                 </catalog-menu>
             </div>
 
+            <!-- search -->
             <div class="search-container">
-                <input type="text" placeholder="Search..." id="search-input">
+                <input type="text" placeholder="Search..." id="search-input" autocomplete="off"
+                    aria-label="Search products">
 
                 <button id="search-button" title="Search">
                     <img src="images/search.png" alt="Search">
@@ -43,8 +46,8 @@
                     <span style="font-family: 'Inter', sans-serif;">
                         Favorite
                     </span>
-
                 </button>
+
                 <button id="basket" title="basket">
                     <img src="images/basket.png" alt="basket">
                     <span style="font-family: 'Inter', sans-serif;">
@@ -54,7 +57,6 @@
             </div>
         </header>
     </div>
-
 
     <!-- img left & right slide -->
     <section class="section-container" onmousemove="MouseMove()" onmouseout="MouseOut()">
@@ -73,13 +75,12 @@
         </i>
     </section>
 
-
     <!-- product list -->
     <section class="products-container">
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+
         <div class="products-list" id="products"></div>
     </section>
-
-
 
     <script src="index.js"></script>
 </body>
