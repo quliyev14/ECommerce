@@ -47,12 +47,10 @@
                 <button id="search-button" type="button" title="Search">
                     <img src="images/search.png" alt="Search">
                 </button>
-
             </div>
 
             <!-- HEADER RIGHT -->
             <div class="header-right">
-
                 <a href="index-signin.html" id="account" title="Account" target="_blank">
                     <img src="images/account.png" alt="Account">
                     <span>Sign in</span>
@@ -75,7 +73,6 @@
 
     <!-- SLIDER -->
     <section class="section-container" onmousemove="MouseMove()" onmouseout="MouseOut()">
-
         <i id="left" onclick="left()">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path d="M0 0h24v24H0z" fill="none" />
@@ -91,20 +88,57 @@
                 <path fill="rgb(255,255,255)" d="M10 17V7l5 5z" />
             </svg>
         </i>
-
     </section>
+
+
+    <!-- BRANDS MARQUEE -->
+    <section class="brands-section" aria-label="Brands">
+        <div class="brands-track">
+
+            <div class="brands-group">
+                <div class="brand-item"><img src="images/samsung.svg"></div>
+                <div class="brand-item"><img src="images/apple.svg"></div>
+                <div class="brand-item"><img src="images/xioami.svg"></div>
+                <div class="brand-item"><img src="images/oppo.svg"></div>
+                <div class="brand-item"><img src="images/huawei.png"></div>
+                <div class="brand-item"><img src="images/hp.svg"></div>
+                <div class="brand-item"><img src="images/acer.svg"></div>
+                <div class="brand-item"><img src="images/lenovo.svg"></div>
+                <div class="brand-item"><img src="images/razer.svg"></div>
+
+
+            </div>
+
+            <div class="brands-group" aria-hidden="true">
+                <div class="brand-item"><img src="images/samsung.svg"></div>
+                <div class="brand-item"><img src="images/apple.svg"></div>
+                <div class="brand-item"><img src="images/xioami.svg"></div>
+                <div class="brand-item"><img src="images/oppo.svg"></div>
+                <div class="brand-item"><img src="images/huawei.png"></div>
+                <div class="brand-item"><img src="images/xioami.svg"></div>
+                <div class="brand-item"><img src="images/hp.svg"></div>
+                <div class="brand-item"><img src="images/acer.svg"></div>
+                <div class="brand-item"><img src="images/lenovo.svg"></div>
+                <div class="brand-item"><img src="images/razer.svg"></div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
 
     <!-- PRODUCTS -->
     <section class="products-container">
-
         <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
-
         <div class="products-list" id="products"></div>
-
     </section>
 
     <script src="index.js" defer></script>
-
 </body>
 
 </html>

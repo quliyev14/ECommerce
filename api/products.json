@@ -8,7 +8,7 @@
       "price": 1399,
       "currency": "USD",
       "image": "images/iphone-18-pro-max.png",
-      "inStock": true,
+      "inStock": false,
       "features": {
         "display": "6.9-inch OLED",
         "processor": "A18 Pro",
@@ -27,7 +27,7 @@
       "price": 1299,
       "currency": "USD",
       "image": "images/samsung-s-26-ultra.png",
-      "inStock": true,
+      "inStock": false,
       "features": {
         "display": "6.9-inch Dynamic AMOLED 2X",
         "processor": "Snapdragon 8 Elite",

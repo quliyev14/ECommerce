@@ -1,62 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
-    /* COLORS */
     --red: #d30000;
     --red-dark: #a00000;
     --red-deep: #8f0000;
     --red-light: #f01010;
     --red-soft: rgba(211, 0, 0, .18);
     --red-glow: rgba(211, 0, 0, .35);
-
     --white: #fff;
     --black: #000;
     --bg: #0a0a0f;
     --card-bg: #1a1a22;
     --ink: #1c2330;
-
     --text: #fff;
     --text-light: #e6e8ee;
     --muted: #aab0be;
-
     --line: rgba(255, 255, 255, .08);
     --border-light: #ddd;
-
-    /* CATALOG COLORS */
     --catalog-accent: rgba(211, 0, 0);
     --catalog-soft: #e6f3ee;
     --catalog-line: #e4e8ef;
     --catalog-muted: #6b7587;
     --catalog-bg: #fafbfc;
-
-    /* EFFECTS */
     --card: linear-gradient(145deg, #1a1a22, #111116 70%);
     --ease: cubic-bezier(.2, .8, .2, 1);
-    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif
 }
-
-/* RESET */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     user-select: none;
-    -webkit-user-drag: none;
+    -webkit-user-drag: none
 }
 
 input {
-    user-select: text;
+    user-select: text
 }
 
 body {
     min-height: 100vh;
     font-family: var(--font);
     background: var(--bg);
-    color: var(--text);
+    color: var(--text)
 }
-
-/* HEADER */
 
 header {
     display: flex;
@@ -66,27 +52,25 @@ header {
     gap: 22px;
     width: 100%;
     min-height: 110px;
-    padding: 12px 0;
+    padding: 12px 0
 }
 
 .container {
     width: 100%;
     min-height: 110px;
     padding: 0 2.5%;
-    border-bottom: 1px solid #e2e5e9;
+    border-bottom: 1px solid #e2e5e9
 }
 
 .header-left img {
     width: 150px;
     height: auto;
-    transition: transform .3s var(--ease);
+    transition: transform .3s var(--ease)
 }
 
 .header-left img:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px)
 }
-
-/* CATALOG BUTTON */
 
 #catalog {
     display: flex;
@@ -100,32 +84,30 @@ header {
     color: var(--white);
     font: 600 15px var(--font);
     cursor: pointer;
-    transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+    transition: background .3s, transform .3s, box-shadow .3s
 }
 
 #catalog:hover {
     background: var(--red-dark);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px var(--red-soft);
+    box-shadow: 0 5px 15px var(--red-soft)
 }
 
 #catalog:active {
-    transform: scale(.96);
+    transform: scale(.96)
 }
 
 #catalog:focus-visible {
     outline: 2px solid var(--white);
-    outline-offset: 3px;
+    outline-offset: 3px
 }
-
-/* HAMBURGER ICON */
 
 .catalog-icon {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     width: 20px;
-    height: 16px;
+    height: 16px
 }
 
 .catalog-icon span {
@@ -134,29 +116,25 @@ header {
     height: 2px;
     border-radius: 5px;
     background: var(--white);
-    transition: transform .3s var(--ease), opacity .2s ease;
+    transition: transform .3s var(--ease), opacity .2s
 }
 
-/* HAMBURGER TO X */
-
 #catalog.active .catalog-icon span:first-child {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg)
 }
 
 #catalog.active .catalog-icon span:nth-child(2) {
-    opacity: 0;
+    opacity: 0
 }
 
 #catalog.active .catalog-icon span:last-child {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg)
 }
 
 #catalog.active {
     position: relative;
-    z-index: 1001;
+    z-index: 1001
 }
-
-/* SEARCH */
 
 .search-container {
     display: flex;
@@ -168,16 +146,16 @@ header {
     background: var(--white);
     border: 1px solid var(--border-light);
     border-radius: 10px;
-    transition: border-color .25s, box-shadow .25s;
+    transition: border-color .25s, box-shadow .25s
 }
 
 .search-container:focus-within {
     border-color: var(--red);
-    box-shadow: 0 0 0 3px var(--red-soft);
+    box-shadow: 0 0 0 3px var(--red-soft)
 }
 
-.search-container input,
-#search-input {
+#search-input,
+.search-container input {
     flex: 1;
     width: 100%;
     min-width: 0;
@@ -185,9 +163,9 @@ header {
     padding: 12px;
     border: none;
     outline: none;
-    background: transparent;
+    background: 0 0;
     color: var(--ink);
-    font-size: 14px;
+    font-size: 14px
 }
 
 #search-button {
@@ -197,60 +175,56 @@ header {
     padding: 5px;
     border: none;
     border-radius: 6px;
-    background: transparent;
+    background: 0 0;
     cursor: pointer;
-    transition: background .3s ease;
+    transition: background .3s
 }
 
 #search-button:hover {
-    background: #f0f0f0;
+    background: #f0f0f0
 }
 
 #search-button img {
     width: 22px;
-    height: 22px;
+    height: 22px
 }
-
-/* HEADER RIGHT */
 
 .header-right {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-left: auto;
+    margin-left: auto
 }
 
-.header-right button,
-#account {
+#account,
+.header-right button {
     display: flex;
     align-items: center;
     gap: 5px;
     border: none;
     border-radius: 10px;
-    background: none;
+    background: 0 0;
     color: var(--red);
     font: 500 14px var(--font);
     text-decoration: none;
     cursor: pointer;
-    transition: transform .3s ease;
+    transition: transform .3s
 }
 
 #account {
-    gap: 8px;
+    gap: 8px
 }
 
-.header-right button:hover,
-#account:hover {
-    transform: translateY(-5px);
+#account:hover,
+.header-right button:hover {
+    transform: translateY(-5px)
 }
 
 .header-right img {
     width: 24px;
     height: 24px;
-    filter: brightness(0) saturate(100%) invert(10%) sepia(100%) saturate(7000%) hue-rotate(0deg) brightness(95%) contrast(110%);
+    filter: brightness(0) saturate(100%) invert(10%) sepia(100%) saturate(7000%) hue-rotate(0deg) brightness(95%) contrast(110%)
 }
-
-/* SLIDER */
 
 .section-container {
     position: relative;
@@ -259,14 +233,14 @@ header {
     height: clamp(220px, 45vw, 600px);
     margin: 0 auto 70px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .15)
 }
 
 .section-container img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover
 }
 
 .section-container i {
@@ -278,27 +252,25 @@ header {
     opacity: .5;
     transform: translateY(-50%);
     cursor: pointer;
-    transition: opacity .3s;
+    transition: opacity .3s
 }
 
 .section-container i:hover {
-    opacity: 1;
+    opacity: 1
 }
 
 .section-container svg {
     width: 7rem;
-    height: 7rem;
+    height: 7rem
 }
 
 #left {
-    left: 0;
+    left: 0
 }
 
 #right {
-    right: 0;
+    right: 0
 }
-
-/* PRODUCTS */
 
 h1 {
     margin-bottom: 50px;
@@ -309,7 +281,7 @@ h1 {
     font-weight: 800;
     letter-spacing: -2px;
     text-align: center;
-    animation: fadeDown .8s ease;
+    animation: fadeDown .8s ease
 }
 
 .products-container {
@@ -317,7 +289,7 @@ h1 {
     z-index: 1;
     max-width: 1600px;
     margin: 0 auto;
-    padding: 0 24px 80px;
+    padding: 0 24px 80px
 }
 
 .search-status {
@@ -326,7 +298,7 @@ h1 {
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
-    text-align: center;
+    text-align: center
 }
 
 .products-list {
@@ -334,13 +306,11 @@ h1 {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     justify-content: center;
     align-items: start;
-    gap: 26px;
+    gap: 26px
 }
 
-/* NO RESULTS */
-
 .no-results {
-    grid-column: 1 / -1;
+    grid-column: 1/-1;
     padding: 70px 20px;
     border: 1px dashed var(--line);
     border-radius: 22px;
@@ -348,16 +318,14 @@ h1 {
     font-size: 20px;
     font-weight: 500;
     text-align: center;
-    animation: fadeUp .5s ease backwards;
+    animation: fadeUp .5s ease backwards
 }
 
 .no-results strong {
     color: var(--white);
     font-weight: 700;
-    overflow-wrap: anywhere;
+    overflow-wrap: anywhere
 }
-
-/* PRODUCT CARD */
 
 .product-card {
     position: relative;
@@ -371,28 +339,28 @@ h1 {
     overflow: hidden;
     will-change: transform;
     transition: transform .45s var(--ease), border-color .4s, box-shadow .4s;
-    animation: fadeUp .45s ease backwards;
+    animation: fadeUp .45s ease backwards
 }
 
 .product-card::before {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(circle at 50% 0%, var(--red-soft), transparent 65%);
+    background: radial-gradient(circle at 50% 0, var(--red-soft), transparent 65%);
     content: "";
     opacity: 0;
     pointer-events: none;
-    transition: opacity .45s;
+    transition: opacity .45s
 }
 
 .product-card:hover {
     transform: translateY(10px);
     border-color: var(--red);
-    box-shadow: 0 -10px 40px rgba(0, 0, 0, .5), 0 0 30px var(--red-soft);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, .5), 0 0 30px var(--red-soft)
 }
 
 .product-card:hover::before {
-    opacity: 1;
+    opacity: 1
 }
 
 .product-card img {
@@ -400,12 +368,19 @@ h1 {
     height: 240px;
     padding: 12px;
     object-fit: contain;
-    transition: transform .6s var(--ease), filter .5s;
+    transition: transform .6s var(--ease), filter .5s
 }
 
 .product-card:hover img {
     transform: scale(1.08);
-    filter: drop-shadow(0 15px 20px var(--red-glow));
+    filter: drop-shadow(0 15px 20px var(--red-glow))
+}
+
+/* STOKDA OLMAYAN MEHSULUN SEKLI: boz ve solgun.
+   Bu qayda .product-card:hover img-den SONRA yazilmalidir, yoxsa
+   mouse uzerine gelende qirmizi parlama (drop-shadow) boz rengi pozar. */
+.product-card.out-of-stock img {
+    filter: grayscale(1) opacity(.5)
 }
 
 .product-card h3 {
@@ -414,31 +389,58 @@ h1 {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-transform: uppercase;
+    text-transform: uppercase
 }
 
 .product-card>p {
     margin-bottom: 12px;
     color: var(--text-light);
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 600
 }
 
 .product-card h4 {
     margin-bottom: 6px;
     font-size: 27px;
     font-weight: 800;
-    letter-spacing: -1px;
+    letter-spacing: -1px
 }
 
 .product-card>h4~p {
     margin-bottom: 4px;
     color: var(--muted);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 500
 }
 
-/* PRODUCT FEATURES */
+/* STOCK YAZISI: In Stock / Out of Stock.
+   Seleksiya .product-card>h4~p-den guclu olmalidir (yuxaridaki boz rengi ustelemek ucun). */
+.product-card>p.stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700
+}
+
+/* Yazinin qabagindaki kicik reng noqtesi (yazinin rengini avtomatik goturur) */
+.product-card>p.stock::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    content: ""
+}
+
+/* Stokda var -> yasil */
+.product-card>p.stock-in {
+    color: #22c55e
+}
+
+/* Stokda yoxdur -> qirmizi */
+.product-card>p.stock-out {
+    color: #ff4d4d
+}
 
 .product-features {
     display: flex;
@@ -450,7 +452,7 @@ h1 {
     opacity: 0;
     overflow: hidden;
     transform: translateY(12px);
-    transition: max-height .55s ease, opacity .35s, transform .45s, padding .45s, border-color .4s;
+    transition: max-height .55s, opacity .35s, transform .45s, padding .45s, border-color .4s
 }
 
 .product-card:hover .product-features,
@@ -459,7 +461,7 @@ h1 {
     padding: 16px 2px;
     border-top-color: var(--line);
     opacity: 1;
-    transform: none;
+    transform: none
 }
 
 .product-features p {
@@ -470,16 +472,14 @@ h1 {
     margin: 0;
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.5
 }
 
 .product-features strong {
     color: var(--white);
     font-weight: 600;
-    text-transform: capitalize;
+    text-transform: capitalize
 }
-
-/* PRODUCT BUTTONS */
 
 .product-card button {
     width: 100%;
@@ -491,70 +491,77 @@ h1 {
     letter-spacing: .6px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: transform .3s var(--ease), box-shadow .3s, background .3s, color .3s, border-color .3s;
+    transition: transform .3s var(--ease), box-shadow .3s, background .3s, color .3s, border-color .3s
 }
 
 .product-card button:active {
-    transform: scale(.97);
+    transform: scale(.97)
 }
 
 .product-card button:focus-visible {
     outline: 2px solid var(--white);
-    outline-offset: 3px;
+    outline-offset: 3px
 }
 
 .basket-btn {
     margin-top: auto;
     background: linear-gradient(110deg, var(--red), var(--red-deep));
     color: var(--white);
-    box-shadow: 0 6px 18px var(--red-soft);
+    box-shadow: 0 6px 18px var(--red-soft)
 }
 
-.product-features+.basket-btn,
-.product-card>p+.basket-btn {
-    margin-top: 14px;
+.product-card>p+.basket-btn,
+.product-features+.basket-btn {
+    margin-top: 14px
 }
 
 .basket-btn:hover {
     transform: translateY(-3px);
     background: linear-gradient(110deg, var(--red-light), var(--red));
-    box-shadow: 0 10px 26px var(--red-glow);
+    box-shadow: 0 10px 26px var(--red-glow)
+}
+
+/* STOKDA OLMAYAN MEHSULUN SEBET DUYMESI: boz, klik islemir.
+   pointer-events: none -> hover, active ve klik effektleri tamamen sonur. */
+.product-card .basket-btn:disabled {
+    background: #3a3a44;
+    color: #8a8f9c;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+    pointer-events: none
 }
 
 .favorite-btn {
     margin-top: 10px;
     border-color: rgba(211, 0, 0, .55) !important;
-    background: transparent;
-    color: #ff6b6b;
+    background: 0 0;
+    color: #ff6b6b
 }
 
 .favorite-btn:hover {
     transform: translateY(-3px);
     background: var(--red);
     color: var(--white);
-    box-shadow: 0 10px 26px var(--red-glow);
+    box-shadow: 0 10px 26px var(--red-glow)
 }
-
-/* ANIMATIONS */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(35px);
+        transform: translateY(35px)
     }
 }
 
 @keyframes fadeDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(-20px)
     }
 }
 
-/* CATALOG MENU */
-
 catalog-menu {
-    display: contents;
+    display: contents
 }
 
 .cm-overlay {
@@ -563,7 +570,7 @@ catalog-menu {
     z-index: 900;
     background: rgba(10, 10, 15, .55);
     backdrop-filter: blur(2px);
-    animation: cm-overlay-in .25s ease;
+    animation: cm-overlay-in .25s
 }
 
 .cm-panel {
@@ -582,45 +589,45 @@ catalog-menu {
     box-shadow: 0 18px 40px rgba(20, 28, 40, .18);
     overflow: hidden;
     transform-origin: top center;
-    animation: cm-open .3s var(--ease);
+    animation: cm-open .3s var(--ease)
 }
 
 .cm-overlay[hidden],
 .cm-panel[hidden] {
-    display: none;
+    display: none
 }
 
 @keyframes cm-open {
     from {
         opacity: 0;
-        transform: translateY(-12px) scale(.98);
+        transform: translateY(-12px) scale(.98)
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1)
     }
 }
 
 @keyframes cm-overlay-in {
     from {
-        opacity: 0;
+        opacity: 0
     }
 
     to {
-        opacity: 1;
+        opacity: 1
     }
 }
 
 .cm-panel ul {
-    list-style: none;
+    list-style: none
 }
 
 .cm-list {
     padding: 8px;
     border-right: 1px solid var(--catalog-line);
     background: var(--catalog-bg);
-    overflow-y: auto;
+    overflow-y: auto
 }
 
 .cm-list button {
@@ -629,63 +636,63 @@ catalog-menu {
     padding: 12px 14px;
     border: 0;
     border-radius: 8px;
-    background: none;
+    background: 0 0;
     color: inherit;
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background .2s ease, color .2s ease, padding-left .2s ease;
+    transition: background .2s, color .2s, padding-left .2s
 }
 
-.cm-list button:hover,
-.cm-list button.active {
+.cm-list button.active,
+.cm-list button:hover {
     background: var(--catalog-soft);
     color: var(--catalog-accent);
-    font-weight: 600;
+    font-weight: 600
 }
 
 .cm-list button:hover {
-    padding-left: 19px;
+    padding-left: 19px
 }
 
 .cm-list button:focus-visible,
 .cm-panel a:focus-visible {
     outline: 3px solid #f2b705;
-    outline-offset: 2px;
+    outline-offset: 2px
 }
 
 .cm-sub {
     padding: 24px 28px;
     overflow-y: auto;
-    animation: cm-content-in .3s ease;
+    animation: cm-content-in .3s
 }
 
 @keyframes cm-content-in {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(8px)
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0)
     }
 }
 
 .cm-sub h2 {
     margin-bottom: 18px;
-    font-size: 1.25rem;
+    font-size: 1.25rem
 }
 
 .cm-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 22px 28px;
+    gap: 22px 28px
 }
 
 .cm-grid h3 {
     margin-bottom: 8px;
-    font-size: 1rem;
+    font-size: 1rem
 }
 
 .cm-grid a {
@@ -693,16 +700,14 @@ catalog-menu {
     padding: 4px 0;
     color: var(--catalog-muted);
     text-decoration: none;
-    transition: color .2s ease, padding-left .2s ease;
+    transition: color .2s, padding-left .2s
 }
 
 .cm-grid a:hover {
     padding-left: 4px;
     color: var(--catalog-accent);
-    text-decoration: underline;
+    text-decoration: underline
 }
-
-/* ALL PRODUCTS */
 
 .cm-all {
     display: block;
@@ -715,51 +720,49 @@ catalog-menu {
     font-family: var(--font);
     font-weight: 600;
     cursor: pointer;
-    transition: background .25s ease, transform .25s ease;
+    transition: background .25s, transform .25s
 }
 
 .cm-all:hover {
     background: var(--red-dark);
-    transform: translateY(-2px);
+    transform: translateY(-2px)
 }
 
 .cm-all:active {
-    transform: scale(.97);
+    transform: scale(.97)
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
+@media (max-width:700px) {
     .products-list {
         grid-template-columns: minmax(0, 420px);
-        gap: 20px;
+        gap: 20px
     }
 
     .section-container {
         height: 220px;
-        margin-bottom: 40px;
+        margin-bottom: 40px
     }
 
     .section-container svg {
         width: 3.5rem;
-        height: 3.5rem;
+        height: 3.5rem
     }
 
     .products-container {
-        padding: 0 14px 60px;
+        padding: 0 14px 60px
     }
 
     .product-card {
-        padding: 16px;
+        padding: 16px
     }
 
     .product-card img {
-        height: 200px;
+        height: 200px
     }
 
     .no-results {
         padding: 50px 16px;
-        font-size: 17px;
+        font-size: 17px
     }
 
     .cm-panel {
@@ -767,43 +770,105 @@ catalog-menu {
         right: 8px;
         grid-template-columns: 1fr;
         grid-template-rows: 34% 1fr;
-        height: 75vh;
+        height: 75vh
     }
 
     .cm-list {
         border-right: 0;
-        border-bottom: 1px solid var(--catalog-line);
+        border-bottom: 1px solid var(--catalog-line)
     }
 
     .cm-sub {
-        padding: 18px;
+        padding: 18px
     }
 }
 
-/* TOUCH DEVICES */
-
-@media (hover: none) {
+@media (hover:none) {
     .product-features {
         max-height: 450px;
         padding: 14px 2px;
         border-top-color: var(--line);
         opacity: 1;
-        transform: none;
+        transform: none
     }
 
     .product-card:hover {
-        transform: none;
+        transform: none
     }
 }
 
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
 
     *,
-    *::before,
-    *::after {
+    ::after,
+    ::before {
         animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        transition-duration: .01ms !important
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== BRANDS MARQUEE ===== */
+.brands-section {
+    width: 100%;
+    overflow: hidden;
+    padding: 24px 0;
+    margin: 20px 0;
+    background: #fff;
+    position: relative;
+
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brands-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 85px;
+    padding-right: 85px; /* gap ilə eyni olmalıdır */
+}
+
+.brands-track {
+    display: flex;
+    width: max-content;
+    animation: brands-scroll 7s linear infinite;
+}
+
+.brand-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+}
+
+.brand-item img {
+    height: 100%;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.brand-item img:hover {
+    transform: scale(1.1);
+}
+
+/* Soldan sağa hərəkət */
+@keyframes brands-scroll {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
 }
