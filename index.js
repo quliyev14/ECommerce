@@ -177,29 +177,40 @@ function MouseOut() {
 const products = [
     {
         id: 1,
-        name: "Nike Shoes",
-        price: 89.99,
+        name: "iPhone 18 Pro Max",
+        price: 1499.99,
+        image: "iphone-18-pro-max.png"
+    },
+    {
+        id: 2,
+        name: "iPhone 18 Pro",
+        price: 1299.99,
+        image: "iphone-18-pro.png"
+    },
+    {
+        id: 3,
+        name: "iPhone 17 Pro Max",
+        price: 999.99,
+        image: "iphone-17-pro-max.png"
+    },
+    {
+        id: 4,
+        name: "Samsung Galaxy S26 Ultra",
+        price: 1399.99,
+        image: "samsung-s-26-ultra.png"
+    },
+    {
+        id: 5,
+        name: "Samsung Galaxy S26+",
+        price: 1099.99,
+        image: "samsung-s-26-plus.png"
+    },
+    {
+        id: 6,
+        name: "Samsung Galaxy S26",
+        price: 899.99,
         image: "samsung-s-26.png"
     }
-    //,
-    // {
-    //     id: 2,
-    //     name: "Adidas Shoes",
-    //     price: 99.99,
-    //     image: "quickbuy_logo.png"
-    // },
-    // {
-    //     id: 3,
-    //     name: "Puma Shoes",
-    //     price: 79.99,
-    //     image: "quickbuy_icon.png"
-    // },
-    // {
-    //     id: 4,
-    //     name: "New Balance",
-    //     price: 109.99,
-    //     image: "quickbuy_logo.png"
-    // }
 ];
 
 const container = document.querySelector("#products");
