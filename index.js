@@ -367,11 +367,40 @@ const CATALOG = {
     "Computer & PC": {
         "Laptops": ["Apple", "Dell", "HP", "Lenovo", "ASUS", "Acer", "MSI", "Microsoft", "Razer", "Samsung", "Huawei", "Honor", "Xiaomi", "Gigabyte", "Alienware", "Monster", "Casper"]
     },
-    "Watches":{
+    "Watches": {
         "Watch": ["Apple", "Samsung", "Xiaomi", "Huawei", "Honor", "Google", "OPPO", "Casio"]
 
     }
 };
+
+
+
+
+
+
+
+
+
+(function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var label = document.getElementById('theme-label');
+
+    function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        // Düymənin yazısı: basanda hansı rejimə keçəcəyini göstərir
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        try { localStorage.setItem('quickbuy-theme', theme); } catch (e) { }
+    }
+
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+    btn.addEventListener('click', function () {
+        apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+})();
 
 
 /* =====================================================================

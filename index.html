@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">
     <title>QuickBuy</title>
+
+    <!-- Tema səhifə yüklənməmiş tətbiq olunur (ağ/qara parıltı olmasın deyə) -->
+    <script>
+        (function () {
+            var theme = 'dark';
+            try {
+                if (localStorage.getItem('quickbuy-theme') === 'light') theme = 'light';
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="images/quickbuy_icon.png">
@@ -66,6 +77,29 @@
                     <span>Basket</span>
                 </button>
 
+                <!-- DARK / LIGHT -->
+                <button id="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">
+                    <!-- Günəş (dark rejimdə görünür, light-a keçirir) -->
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <!-- Ay (light rejimdə görünür, dark-a keçirir) -->
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <span id="theme-label">Light</span>
+                </button>
+
             </div>
 
         </header>
@@ -96,41 +130,31 @@
         <div class="brands-track">
 
             <div class="brands-group">
-                <div class="brand-item"><img src="images/samsung.svg"></div>
-                <div class="brand-item"><img src="images/apple.svg"></div>
-                <div class="brand-item"><img src="images/xioami.svg"></div>
-                <div class="brand-item"><img src="images/oppo.svg"></div>
-                <div class="brand-item"><img src="images/huawei.png"></div>
-                <div class="brand-item"><img src="images/hp.svg"></div>
-                <div class="brand-item"><img src="images/acer.svg"></div>
-                <div class="brand-item"><img src="images/lenovo.svg"></div>
-                <div class="brand-item"><img src="images/razer.svg"></div>
-
-
+                <div class="brand-item"><img src="images/samsung.svg" alt="Samsung"></div>
+                <div class="brand-item"><img src="images/apple.svg" alt="Apple"></div>
+                <div class="brand-item"><img src="images/xioami.svg" alt="Xiaomi"></div>
+                <div class="brand-item"><img src="images/oppo.svg" alt="Oppo"></div>
+                <div class="brand-item"><img src="images/huawei.png" alt="Huawei"></div>
+                <div class="brand-item"><img src="images/hp.svg" alt="HP"></div>
+                <div class="brand-item"><img src="images/acer.svg" alt="Acer"></div>
+                <div class="brand-item"><img src="images/lenovo.svg" alt="Lenovo"></div>
+                <div class="brand-item"><img src="images/razer.svg" alt="Razer"></div>
             </div>
 
+            <!-- Birinci qrupun eynisi (döngünün sıçramaması üçün eyni olmalıdır) -->
             <div class="brands-group" aria-hidden="true">
-                <div class="brand-item"><img src="images/samsung.svg"></div>
-                <div class="brand-item"><img src="images/apple.svg"></div>
-                <div class="brand-item"><img src="images/xioami.svg"></div>
-                <div class="brand-item"><img src="images/oppo.svg"></div>
-                <div class="brand-item"><img src="images/huawei.png"></div>
-                <div class="brand-item"><img src="images/xioami.svg"></div>
-                <div class="brand-item"><img src="images/hp.svg"></div>
-                <div class="brand-item"><img src="images/acer.svg"></div>
-                <div class="brand-item"><img src="images/lenovo.svg"></div>
-                <div class="brand-item"><img src="images/razer.svg"></div>
-
+                <div class="brand-item"><img src="images/samsung.svg" alt=""></div>
+                <div class="brand-item"><img src="images/apple.svg" alt=""></div>
+                <div class="brand-item"><img src="images/xioami.svg" alt=""></div>
+                <div class="brand-item"><img src="images/oppo.svg" alt=""></div>
+                <div class="brand-item"><img src="images/huawei.png" alt=""></div>
+                <div class="brand-item"><img src="images/hp.svg" alt=""></div>
+                <div class="brand-item"><img src="images/acer.svg" alt=""></div>
+                <div class="brand-item"><img src="images/lenovo.svg" alt=""></div>
+                <div class="brand-item"><img src="images/razer.svg" alt=""></div>
             </div>
         </div>
     </section>
-
-
-
-
-
-
-
 
     <!-- PRODUCTS -->
     <section class="products-container">
@@ -138,7 +162,86 @@
         <div class="products-list" id="products"></div>
     </section>
 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <div class="footer-col footer-about">
+                <img src="images/quickbuy_logo.png" alt="QuickBuy" class="footer-logo">
+                <p>QuickBuy — sürətli, rahat və etibarlı onlayn alış-veriş platforması. Telefon, noutbuk və
+                    elektronika məhsullarını ən sərfəli qiymətə əldə edin.</p>
+
+                <div class="footer-social">
+                    <a href="#" title="Instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" title="Facebook" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" title="Telegram" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h5>Haqqımızda</h5>
+                <ul>
+                    <li><a href="#">Şirkət haqqında</a></li>
+                    <li><a href="#">Karyera</a></li>
+                    <li><a href="#">Mağazalarımız</a></li>
+                    <li><a href="#">Bloq</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Müştəri xidməti</h5>
+                <ul>
+                    <li><a href="#">Çatdırılma</a></li>
+                    <li><a href="#">Ödəniş üsulları</a></li>
+                    <li><a href="#">Geri qaytarma</a></li>
+                    <li><a href="#">Tez-tez verilən suallar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Əlaqə</h5>
+                <ul class="footer-contact">
+                    <li>Bakı, Azərbaycan</li>
+                    <li><a href="tel:+994000000000">+994 00 000 00 00</a></li>
+                    <li><a href="mailto:info@quickbuy.az">info@quickbuy.az</a></li>
+                    <li>Hər gün: 09:00 – 21:00</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year">2026</span> QuickBuy. Bütün hüquqlar qorunur.</p>
+            <div class="footer-legal">
+                <a href="#">Gizlilik siyasəti</a>
+                <a href="#">İstifadə şərtləri</a>
+            </div>
+        </div>
+    </footer>
+
     <script src="index.js" defer></script>
+
+    <script>
+     
+    </script>
 </body>
 
 </html>

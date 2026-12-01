@@ -1,3 +1,4 @@
+/* ===== DARK (default) ===== */
 :root {
     --red: #d30000;
     --red-dark: #a00000;
@@ -13,7 +14,13 @@
     --text: #fff;
     --text-light: #e6e8ee;
     --muted: #aab0be;
+    --strong: #fff;
     --line: rgba(255, 255, 255, .08);
+    --header-line: #2a2a33;
+    --hover-shadow: rgba(0, 0, 0, .5);
+    --fav: #ff6b6b;
+    --footer-bg: #111116;
+    --footer-line: rgba(255, 255, 255, .1);
     --border-light: #ddd;
     --catalog-accent: rgba(211, 0, 0);
     --catalog-soft: #e6f3ee;
@@ -23,6 +30,23 @@
     --card: linear-gradient(145deg, #1a1a22, #111116 70%);
     --ease: cubic-bezier(.2, .8, .2, 1);
     --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif
+}
+
+/* ===== LIGHT ===== */
+:root[data-theme="light"] {
+    --bg: #f3f4f7;
+    --card-bg: #fff;
+    --text: #141821;
+    --text-light: #2b3140;
+    --muted: #5b6475;
+    --strong: #141821;
+    --line: rgba(0, 0, 0, .1);
+    --header-line: #e2e5e9;
+    --hover-shadow: rgba(20, 28, 40, .18);
+    --fav: #d30000;
+    --footer-bg: #fff;
+    --footer-line: rgba(0, 0, 0, .1);
+    --card: linear-gradient(145deg, #ffffff, #f1f2f6 70%)
 }
 
 * {
@@ -41,7 +65,8 @@ body {
     min-height: 100vh;
     font-family: var(--font);
     background: var(--bg);
-    color: var(--text)
+    color: var(--text);
+    transition: background .3s, color .3s
 }
 
 header {
@@ -59,7 +84,7 @@ header {
     width: 100%;
     min-height: 110px;
     padding: 0 2.5%;
-    border-bottom: 1px solid #e2e5e9
+    border-bottom: 1px solid var(--header-line)
 }
 
 .header-left img {
@@ -226,6 +251,30 @@ header {
     filter: brightness(0) saturate(100%) invert(10%) sepia(100%) saturate(7000%) hue-rotate(0deg) brightness(95%) contrast(110%)
 }
 
+/* ===== DARK / LIGHT DUYMESI ===== */
+#theme-toggle svg {
+    width: 24px;
+    height: 24px
+}
+
+/* Dark rejimde gunes gorunur (light-a kecirir), light rejimde ay gorunur */
+#theme-toggle .icon-moon {
+    display: none
+}
+
+:root[data-theme="light"] #theme-toggle .icon-sun {
+    display: none
+}
+
+:root[data-theme="light"] #theme-toggle .icon-moon {
+    display: block
+}
+
+#theme-toggle:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px
+}
+
 .section-container {
     position: relative;
     z-index: 0;
@@ -274,7 +323,7 @@ header {
 
 h1 {
     margin-bottom: 50px;
-    background: linear-gradient(100deg, var(--white) 10%, #ff6b6b 55%, var(--red) 95%);
+    background: linear-gradient(100deg, var(--strong) 10%, #ff6b6b 55%, var(--red) 95%);
     background-clip: text;
     color: transparent;
     font-size: clamp(30px, 4vw, 46px);
@@ -322,7 +371,7 @@ h1 {
 }
 
 .no-results strong {
-    color: var(--white);
+    color: var(--strong);
     font-weight: 700;
     overflow-wrap: anywhere
 }
@@ -356,7 +405,7 @@ h1 {
 .product-card:hover {
     transform: translateY(10px);
     border-color: var(--red);
-    box-shadow: 0 -10px 40px rgba(0, 0, 0, .5), 0 0 30px var(--red-soft)
+    box-shadow: 0 -10px 40px var(--hover-shadow), 0 0 30px var(--red-soft)
 }
 
 .product-card:hover::before {
@@ -476,7 +525,7 @@ h1 {
 }
 
 .product-features strong {
-    color: var(--white);
+    color: var(--strong);
     font-weight: 600;
     text-transform: capitalize
 }
@@ -499,7 +548,7 @@ h1 {
 }
 
 .product-card button:focus-visible {
-    outline: 2px solid var(--white);
+    outline: 2px solid var(--strong);
     outline-offset: 3px
 }
 
@@ -536,7 +585,7 @@ h1 {
     margin-top: 10px;
     border-color: rgba(211, 0, 0, .55) !important;
     background: 0 0;
-    color: #ff6b6b
+    color: var(--fav)
 }
 
 .favorite-btn:hover {
@@ -732,6 +781,189 @@ catalog-menu {
     transform: scale(.97)
 }
 
+/* ===== BRANDS MARQUEE ===== */
+.brands-section {
+    width: 100%;
+    overflow: hidden;
+    padding: 24px 0;
+    margin: 20px 0;
+    background: #fff;
+    position: relative;
+
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brands-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 85px;
+    padding-right: 85px; /* gap ile eyni olmalidir */
+}
+
+.brands-track {
+    display: flex;
+    width: max-content;
+    animation: brands-scroll 7s linear infinite;
+}
+
+.brand-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+}
+
+.brand-item img {
+    height: 100%;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.brand-item img:hover {
+    transform: scale(1.1);
+}
+
+/* Soldan saga hereket */
+@keyframes brands-scroll {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--footer-line);
+    background: var(--footer-bg);
+    color: var(--text-light);
+    transition: background .3s, color .3s
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 56px 24px 40px
+}
+
+.footer-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 16px
+}
+
+.footer-about p {
+    max-width: 340px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7
+}
+
+.footer-col h5 {
+    margin-bottom: 16px;
+    color: var(--strong);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px
+}
+
+.footer-col ul {
+    list-style: none
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .25s, padding-left .25s
+}
+
+.footer-col li a:hover {
+    padding-left: 4px;
+    color: var(--red)
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--footer-line);
+    border-radius: 50%;
+    color: var(--muted);
+    transition: background .3s, color .3s, border-color .3s, transform .3s
+}
+
+.footer-social a:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--white)
+}
+
+.footer-social svg {
+    width: 18px;
+    height: 18px
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    border-top: 1px solid var(--footer-line);
+    color: var(--muted);
+    font-size: 13px
+}
+
+.footer-legal {
+    display: flex;
+    gap: 22px
+}
+
+.footer-legal a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .25s
+}
+
+.footer-legal a:hover {
+    color: var(--red)
+}
+
+@media (max-width:900px) {
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px
+    }
+
+    .footer-about {
+        grid-column: 1/-1
+    }
+}
+
 @media (max-width:700px) {
     .products-list {
         grid-template-columns: minmax(0, 420px);
@@ -781,6 +1013,30 @@ catalog-menu {
     .cm-sub {
         padding: 18px
     }
+
+    .brands-group {
+        gap: 45px;
+        padding-right: 45px
+    }
+
+    .brand-item {
+        height: 44px
+    }
+
+    .brand-item img {
+        max-width: 100px
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        padding: 40px 16px 28px
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px
+    }
 }
 
 @media (hover:none) {
@@ -805,70 +1061,4 @@ catalog-menu {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important
     }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ===== BRANDS MARQUEE ===== */
-.brands-section {
-    width: 100%;
-    overflow: hidden;
-    padding: 24px 0;
-    margin: 20px 0;
-    background: #fff;
-    position: relative;
-
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.brands-group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 85px;
-    padding-right: 85px; /* gap ilə eyni olmalıdır */
-}
-
-.brands-track {
-    display: flex;
-    width: max-content;
-    animation: brands-scroll 7s linear infinite;
-}
-
-.brand-item {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 60px;
-}
-
-.brand-item img {
-    height: 100%;
-    width: auto;
-    max-width: 140px;
-    object-fit: contain;
-    transition: transform 0.3s ease;
-}
-
-.brand-item img:hover {
-    transform: scale(1.1);
-}
-
-/* Soldan sağa hərəkət */
-@keyframes brands-scroll {
-    from { transform: translateX(-50%); }
-    to   { transform: translateX(0); }
 }
