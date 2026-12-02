@@ -3,83 +3,68 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">
-    <title>QuickBuy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuickBuy — Women, Men & Kids</title>
 
-    <!-- Tema səhifə yüklənməmiş tətbiq olunur (ağ/qara parıltı olmasın deyə) -->
-    <script>
-        (function () {
-            var theme = 'dark';
-            try {
-                if (localStorage.getItem('quickbuy-theme') === 'light') theme = 'light';
-            } catch (e) {}
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
-
+    <!-- Slider animasiyaları üçün (animate__ klasları) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="images/quickbuy_icon.png">
 </head>
 
-<body>
+<body data-page="home">
 
     <div class="container">
         <header class="header">
 
             <div class="header-left">
-                <a href="index.html" id="header-left" title="Quick buy">
-                    <img src="images/quickbuy_logo.png" alt="QuickBuy">
-                </a>
+                <a href="index.html" id="header-left" title="QuickBuy">Quick<span>Buy</span></a>
             </div>
 
-            <!-- CATALOG -->
-            <div class="catalog-container">
-                <catalog-menu>
-                    <button id="catalog" type="button" title="Catalog" aria-expanded="false"
-                        aria-controls="catalog-panel">
-
-                        <span class="catalog-icon" aria-hidden="true">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </span>
-
-                        <span>Catalog</span>
-                    </button>
-                </catalog-menu>
-            </div>
+            <!-- WOMEN / MEN / KIDS (üzərinə gələndə aşağıda menyu açılır) -->
+            <catalog-menu>
+                <nav class="main-nav" id="main-nav" aria-label="Main">
+                    <button type="button" data-main="Women" aria-expanded="false">Women</button>
+                    <button type="button" data-main="Men" aria-expanded="false">Men</button>
+                    <button type="button" data-main="Kids" aria-expanded="false">Kids</button>
+                </nav>
+            </catalog-menu>
 
             <!-- SEARCH -->
             <div class="search-container">
-
                 <input type="text" placeholder="Search..." id="search-input" autocomplete="off"
                     aria-label="Search products">
-
-                <button id="search-button" type="button" title="Search">
-                    <img src="images/search.png" alt="Search">
-                </button>
             </div>
 
             <!-- HEADER RIGHT -->
             <div class="header-right">
-                <a href="index-signin.html" id="account" title="Account" target="_blank">
-                    <img src="images/account.png" alt="Account">
+                <a href="index-signin.html" id="account" title="Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21a8 8 0 0 1 16 0" />
+                    </svg>
                     <span>Sign in</span>
                 </a>
 
-                <button id="favorite" type="button" title="Favorite">
-                    <img src="images/favorite.png" alt="Favorite">
-                    <span>Favorite</span>
-                </button>
+                <a href="favorites.html" id="favorite" title="Favorite">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z" />
+                    </svg>
+                    <span>Favorite <b id="fav-count">0</b></span>
+                </a>
 
-                <button id="basket" type="button" title="Basket">
-                    <img src="images/basket.png" alt="Basket">
-                    <span>Basket</span>
-                </button>
+                <a href="basket.html" id="basket" title="Basket">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 8h14l-1.2 12H6.2z" />
+                        <path d="M9 8a3 3 0 0 1 6 0" />
+                    </svg>
+                    <span>Basket <b id="basket-count">0</b></span>
+                </a>
 
                 <!-- DARK / LIGHT -->
                 <button id="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">
-                    <!-- Günəş (dark rejimdə görünür, light-a keçirir) -->
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="5" />
@@ -92,30 +77,26 @@
                         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                     </svg>
-                    <!-- Ay (light rejimdə görünür, dark-a keçirir) -->
                     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                     </svg>
                     <span id="theme-label">Light</span>
                 </button>
-
             </div>
 
         </header>
     </div>
 
-    <!-- SLIDER -->
-    <section class="section-container" onmousemove="MouseMove()" onmouseout="MouseOut()">
+    <!-- SLIDER (artıq "container" yox, öz "slider" klası var) -->
+    <section class="slider" onmousemove="MouseMove()" onmouseout="MouseOut()">
         <i id="left" onclick="left()">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path d="M0 0h24v24H0z" fill="none" />
                 <path fill="rgb(255,255,255)" d="m14 17l-5-5l5-5z" />
             </svg>
         </i>
-
-        <img src="images/1.jpg" id="myimg" alt="QuickBuy slider">
-
+        <img class="animate__animated animate__bounce animate__lightSpeedInRight" src="images/1.jpg" id="myimg">
         <i id="right" onclick="right()">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path d="M0 0h24v24H0z" fill="none" />
@@ -124,40 +105,24 @@
         </i>
     </section>
 
-
-    <!-- BRANDS MARQUEE -->
+    <!-- BRANDS MARQUEE (hələlik yazı ilə; sonra loqo şəkilləri qoyarıq) -->
     <section class="brands-section" aria-label="Brands">
         <div class="brands-track">
-
-            <div class="brands-group">
-                <div class="brand-item"><img src="images/samsung.svg" alt="Samsung"></div>
-                <div class="brand-item"><img src="images/apple.svg" alt="Apple"></div>
-                <div class="brand-item"><img src="images/xioami.svg" alt="Xiaomi"></div>
-                <div class="brand-item"><img src="images/oppo.svg" alt="Oppo"></div>
-                <div class="brand-item"><img src="images/huawei.png" alt="Huawei"></div>
-                <div class="brand-item"><img src="images/hp.svg" alt="HP"></div>
-                <div class="brand-item"><img src="images/acer.svg" alt="Acer"></div>
-                <div class="brand-item"><img src="images/lenovo.svg" alt="Lenovo"></div>
-                <div class="brand-item"><img src="images/razer.svg" alt="Razer"></div>
-            </div>
-
-            <!-- Birinci qrupun eynisi (döngünün sıçramaması üçün eyni olmalıdır) -->
-            <div class="brands-group" aria-hidden="true">
-                <div class="brand-item"><img src="images/samsung.svg" alt=""></div>
-                <div class="brand-item"><img src="images/apple.svg" alt=""></div>
-                <div class="brand-item"><img src="images/xioami.svg" alt=""></div>
-                <div class="brand-item"><img src="images/oppo.svg" alt=""></div>
-                <div class="brand-item"><img src="images/huawei.png" alt=""></div>
-                <div class="brand-item"><img src="images/hp.svg" alt=""></div>
-                <div class="brand-item"><img src="images/acer.svg" alt=""></div>
-                <div class="brand-item"><img src="images/lenovo.svg" alt=""></div>
-                <div class="brand-item"><img src="images/razer.svg" alt=""></div>
-            </div>
+            <div class="brands-group"><span class="brand-item">ZARA</span><span class="brand-item">H&amp;M</span><span
+                    class="brand-item">NIKE</span><span class="brand-item">ADIDAS</span><span
+                    class="brand-item">MANGO</span><span class="brand-item">PUMA</span><span
+                    class="brand-item">LEVI'S</span><span class="brand-item">GUCCI</span></div>
+            <!-- Birinci qrupun eynisi (döngünün sıçramaması üçün) -->
+            <div class="brands-group" aria-hidden="true"><span class="brand-item">ZARA</span><span
+                    class="brand-item">H&amp;M</span><span class="brand-item">NIKE</span><span
+                    class="brand-item">ADIDAS</span><span class="brand-item">MANGO</span><span
+                    class="brand-item">PUMA</span><span class="brand-item">LEVI'S</span><span
+                    class="brand-item">GUCCI</span></div>
         </div>
     </section>
 
-    <!-- PRODUCTS -->
-    <section class="products-container">
+    <!-- PRODUCTS (aralarına avtomatik banner qoyulur) -->
+    <section class="products-container" id="products-container">
         <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
         <div class="products-list" id="products"></div>
     </section>
@@ -167,33 +132,9 @@
         <div class="footer-inner">
 
             <div class="footer-col footer-about">
-                <img src="images/quickbuy_logo.png" alt="QuickBuy" class="footer-logo">
-                <p>QuickBuy — sürətli, rahat və etibarlı onlayn alış-veriş platforması. Telefon, noutbuk və
-                    elektronika məhsullarını ən sərfəli qiymətə əldə edin.</p>
-
-                <div class="footer-social">
-                    <a href="#" title="Instagram" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                            <circle cx="12" cy="12" r="4" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg>
-                    </a>
-                    <a href="#" title="Facebook" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                        </svg>
-                    </a>
-                    <a href="#" title="Telegram" aria-label="Telegram">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="22" y1="2" x2="11" y2="13" />
-                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                        </svg>
-                    </a>
-                </div>
+                <a href="index.html" class="footer-logo">Quick<span>Buy</span></a>
+                <p>QuickBuy — sürətli, rahat və etibarlı onlayn alış-veriş platforması. Qadın, kişi və uşaq geyimləri,
+                    çanta və ayaqqabıları ən sərfəli qiymətə əldə edin.</p>
             </div>
 
             <div class="footer-col">
@@ -202,7 +143,6 @@
                     <li><a href="#">Şirkət haqqında</a></li>
                     <li><a href="#">Karyera</a></li>
                     <li><a href="#">Mağazalarımız</a></li>
-                    <li><a href="#">Bloq</a></li>
                 </ul>
             </div>
 
@@ -212,7 +152,6 @@
                     <li><a href="#">Çatdırılma</a></li>
                     <li><a href="#">Ödəniş üsulları</a></li>
                     <li><a href="#">Geri qaytarma</a></li>
-                    <li><a href="#">Tez-tez verilən suallar</a></li>
                 </ul>
             </div>
 
@@ -220,7 +159,6 @@
                 <h5>Əlaqə</h5>
                 <ul class="footer-contact">
                     <li>Bakı, Azərbaycan</li>
-                    <li><a href="tel:+994000000000">+994 00 000 00 00</a></li>
                     <li><a href="mailto:info@quickbuy.az">info@quickbuy.az</a></li>
                     <li>Hər gün: 09:00 – 21:00</li>
                 </ul>
@@ -230,18 +168,10 @@
 
         <div class="footer-bottom">
             <p>© <span id="year">2026</span> QuickBuy. Bütün hüquqlar qorunur.</p>
-            <div class="footer-legal">
-                <a href="#">Gizlilik siyasəti</a>
-                <a href="#">İstifadə şərtləri</a>
-            </div>
         </div>
     </footer>
 
     <script src="index.js" defer></script>
-
-    <script>
-     
-    </script>
 </body>
 
 </html>

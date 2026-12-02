@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Favorites — QuickBuy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="favorites">
+
+    <div class="container">
+        <header class="header">
+
+            <div class="header-left">
+                <a href="index.html" id="header-left" title="QuickBuy">Quick<span>Buy</span></a>
+            </div>
+
+            <!-- WOMEN / MEN / KIDS (üzərinə gələndə aşağıda menyu açılır) -->
+            <catalog-menu>
+                <nav class="main-nav" id="main-nav" aria-label="Main">
+                    <button type="button" data-main="Women" aria-expanded="false">Women</button>
+                    <button type="button" data-main="Men" aria-expanded="false">Men</button>
+                    <button type="button" data-main="Kids" aria-expanded="false">Kids</button>
+                </nav>
+            </catalog-menu>
+
+            <!-- SEARCH -->
+            <div class="search-container">
+                <input type="text" placeholder="Search..." id="search-input" autocomplete="off"
+                    aria-label="Search products">
+                <!-- <button id="search-button" type="button" title="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                </button> -->
+            </div>
+
+            <!-- HEADER RIGHT -->
+            <div class="header-right">
+                <a href="index-signin.html" id="account" title="Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+                    <span>Sign in</span>
+                </a>
+
+                <a href="favorites.html" id="favorite" title="Favorite">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z" /></svg>
+                    <span>Favorite <b id="fav-count">0</b></span>
+                </a>
+
+                <a href="basket.html" id="basket" title="Basket">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
+                    <span>Basket <b id="basket-count">0</b></span>
+                </a>
+
+                <!-- DARK / LIGHT -->
+                <button id="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <span id="theme-label">Light</span>
+                </button>
+            </div>
+
+        </header>
+    </div>
+
+    <!-- FAVORITES -->
+    <section class="products-container" id="products-container">
+        <h1 class="page-title">Favorites</h1>
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+        <div class="products-list" id="products"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <div class="footer-col footer-about">
+                <a href="index.html" class="footer-logo">Quick<span>Buy</span></a>
+                <p>QuickBuy — sürətli, rahat və etibarlı onlayn alış-veriş platforması. Qadın, kişi və uşaq geyimləri,
+                    çanta və ayaqqabıları ən sərfəli qiymətə əldə edin.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Haqqımızda</h5>
+                <ul>
+                    <li><a href="#">Şirkət haqqında</a></li>
+                    <li><a href="#">Karyera</a></li>
+                    <li><a href="#">Mağazalarımız</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Müştəri xidməti</h5>
+                <ul>
+                    <li><a href="#">Çatdırılma</a></li>
+                    <li><a href="#">Ödəniş üsulları</a></li>
+                    <li><a href="#">Geri qaytarma</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Əlaqə</h5>
+                <ul class="footer-contact">
+                    <li>Bakı, Azərbaycan</li>
+                    <li><a href="mailto:info@quickbuy.az">info@quickbuy.az</a></li>
+                    <li>Hər gün: 09:00 – 21:00</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year">2026</span> QuickBuy. Bütün hüquqlar qorunur.</p>
+        </div>
+    </footer>
+
+    <script src="index.js" defer></script>
+</body>
+
+</html>

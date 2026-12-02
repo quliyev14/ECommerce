@@ -1,580 +1,1076 @@
-/* =====================================================================
-   1. HTML ELEMENTLERINI TAPMAQ
-   ---------------------------------------------------------------------
-   document.getElementById / querySelector HTML-deki elementi tapib
-   JS deyisenine verir. Bundan sonra o elementi JS ile idare ede bilerik.
-   getElementById("x")  -> id="x" olan elementi tapir
-   querySelector("#x")  -> CSS selector ile tapir (# = id demekdir)
-   ===================================================================== */
-const productsContainer = document.getElementById("products");      // mehsul kartlarinin gosterildiyi yer
-const searchStatus = document.getElementById("search-status"); // "5 result found" yazisi
-const searchButton = document.getElementById("search-button"); // axtar duymesi
-const searchInput = document.getElementById("search-input");  // axtaris input-u
-
-const sliderImage = document.querySelector("#myimg");  // slider sekli
-const leftButton = document.querySelector("#left");   // sol ox
-const rightButton = document.querySelector("#right");  // sag ox
-
-// Butun mehsullar JSON-dan gelende bu massive yazilacaq
+/* ===== 1. HTML ELEMENTLƏRİ VƏ DƏYİŞƏNLƏR ===== */
+// Hazırda hansı səhifədəyik?
+const PAGE = document.body.dataset.page || "home";
+// HTML elementləri
+const productsContainer = document.getElementById("products");
+const searchStatus = document.getElementById("search-status");
+const searchButton = document.getElementById("search-button");
+const searchInput = document.getElementById("search-input");
+const sliderImage = document.getElementById("myimg");
+const leftButton = document.getElementById("left");
+const rightButton = document.getElementById("right");
+// Məhsullar və katalog
 let allProducts = [];
-
-// Istifadeci katalogdan hansi bolmeni secib? Hec nece secmeyibse null
+let CATALOG = {};
+// Menyudan seçilmiş kateqoriya
 let selectedCatalogItem = null;
+// Ekranda göstərilən məhsullar
+let currentList = null;
 
-
-/* =====================================================================
-   2. AXTARIS INPUT-UNDA "YAZILAN" PLACEHOLDER EFFEKTI
-   ---------------------------------------------------------------------
-   Meqsed: placeholder-de mehsul adlari herf-herf yazilsin,
-   sonra herf-herf silinsin, sonra yeni ad secilsin (daktilo effekti).
-   ===================================================================== */
-const PLACEHOLDER_WORDS = [
-    "Computer",
-    "Iphone 18 Pro Max",
-    "MacBook Air M6 Pro",
-    "Samsung Galaxy S26 Ultra",
-    "iPad Pro M5",
-    "Apple Watch Ultra 3",
-    "AirPods Pro 3",
-    "Sony PlayStation 5",
-    "Dell XPS 15",
-    "Logitech MX Master 4"
-];
-
-// Math.random() 0 ile 1 arasi ededdir. Massiv uzunluguna vurub
-// Math.floor ile asagi yuvarlayiriq -> tesadufi index alinir.
-const getRandomWord = () =>
-    PLACEHOLDER_WORDS[Math.floor(Math.random() * PLACEHOLDER_WORDS.length)];
-
-let charCount = 0;                // hazirda nece herf gorsenir
-let currentWord = getRandomWord();  // hazirda yazilan söz
-let isDeleting = false;            // true = silir, false = yazir
-
-// setInterval: her 100 millisaniyeden bir bu funksiyani isledir
-setInterval(() => {
-    if (!isDeleting) {
-        // YAZMA REJIMI: substring(0, n) sözun ilk n herfini verir
-        searchInput.placeholder = currentWord.substring(0, charCount + 1);
-        charCount++;
-
-        // Sözun hamisi yazildisa, indi silmeye kec
-        if (charCount === currentWord.length) isDeleting = true;
-    } else {
-        // SILME REJIMI: bir herf az gosterir
-        searchInput.placeholder = currentWord.substring(0, charCount - 1);
-        charCount--;
-
-        // Hamisi silindise, yeniden yazmaga kec ve yeni söz sec
-        if (charCount === 0) {
-            isDeleting = false;
-            currentWord = getRandomWord();
+/* ===== 2. LOCAL STORAGE ===== */
+// Məlumatları localStorage-dan oxumaq və yazmaq
+const store = {
+    // Məlumatı oxuyur
+    get: function (key, fallback) {
+        try {
+            const data = localStorage.getItem(key);
+            if (data === null) {
+                return fallback;
+            }
+            return JSON.parse(data);
+        } catch (error) {
+            return fallback;
+        }
+    },
+    // Məlumatı yazır
+    set: function (key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.log("Storage error:", error);
         }
     }
-}, 100);
+};
+// Səbətdəki məhsullar
+// Məsələn: { 1: 2, 3: 1 }
+let basketItems = store.get("quickbuy-basket", {});
+// Sevimli məhsulların ID-ləri
+let favoriteIds = new Set(store.get("quickbuy-favs", []));
+// Alınmış məhsullardan sonra qalan say (database əvəzi)
+// Məsələn: { 2: 7, 5: 0 }  →  id 2 məhsuldan 7, id 5 məhsuldan 0 qalıb
+let stockData = store.get("quickbuy-stock", {});
 
-
-/* =====================================================================
-   3. SEKIL SLIDER-I
-   ---------------------------------------------------------------------
-   Sekiller siyahisi var. 4 saniyeden bir avtomatik novbeti sekle kecir.
-   Sol/sag oxlarla elle de kecmek olur. Mouse ustune gelende dayanir.
-   ===================================================================== */
-const sliderImages = [
-    "ecommerce.png",
-    "kontak1.png",
-    "kontak2.png",
-    "kontak3.png",
-    "kontak4.png"
+/* ===== 3. AXTARIŞ PLACEHOLDER EFFEKTİ ===== */
+const PLACEHOLDER_WORDS = [
+    "For ex: Handbag",
+    "For ex: Summer Dress",
+    "For ex: Sneakers",
+    "For ex: Men's Jacket",
+    "For ex: Kids Jacket",
+    "For ex: Leather Boots",
+    "For ex: School Bag",
+    "For ex: High-Waist Jeans",
+    "For ex: Oxford Shirt"
 ];
-
-let currentSlide = 1;                  // 1-den baslayir (massivde ise 0-dan, ona gore -1 edirik)
-const FIRST_SLIDE = 1;
-const LAST_SLIDE = sliderImages.length;
-let slideTimer;                        // setInterval-in id-sini saxlayir ki dayandira bilek
-
-// Ekrani cari slide-a gore yenileyir
-function updateSlider() {
-    // currentSlide 1-den basladigi ucun massivde [currentSlide - 1] goturulur
-    sliderImage.src = `images/${sliderImages[currentSlide - 1]}`;
-
-    // Ilk sekilde sol ox gizlenir, son sekilde sag ox gizlenir
-    leftButton.style.display = currentSlide === FIRST_SLIDE ? "none" : "inline-block";
-    rightButton.style.display = currentSlide === LAST_SLIDE ? "none" : "inline-block";
+// Təsadüfi söz seçir
+function GetRandomWord() {
+    const randomIndex = Math.floor(
+        Math.random() * PLACEHOLDER_WORDS.length
+    );
+    return PLACEHOLDER_WORDS[randomIndex];
+}
+let charCount = 0;
+let currentWord = GetRandomWord();
+let isDeleting = false;
+if (searchInput) {
+    setInterval(function () {
+        // Sözü yazmaq
+        if (isDeleting === false) {
+            searchInput.placeholder =
+                currentWord.substring(0, charCount + 1);
+            charCount++;
+            // Söz tamamlandısa silməyə başla
+            if (charCount === currentWord.length) {
+                isDeleting = true;
+            }
+        }
+        // Sözü silmək
+        else {
+            searchInput.placeholder =
+                currentWord.substring(0, charCount - 1);
+            charCount--;
+            // Söz tam silindisə yeni söz seç
+            if (charCount === 0) {
+                isDeleting = false;
+                currentWord = GetRandomWord();
+            }
+        }
+    }, 100);
 }
 
-// HTML-de onclick="left()" ile cagirilir
+//slide
+let images = ['12441.jpg', '12442.jpg', '12443.jpg', '12444.jpg','12445.jpg','12446.jpg'];
+let myimage = document.querySelector("#myimg");
+let l = document.querySelector("#left");
+let r = document.querySelector("#right");
+let index = 1;
+let min = 1;
+let max = images.length;
+// Slide: əvvəlki şəkilə keçir
 function left() {
-    if (currentSlide > FIRST_SLIDE) currentSlide--;
-    updateSlider();
+    if (index > min) {
+        index--;
+    }
+    if (index == min) {
+        l.style.display = "none";
+    }
+    else {
+        l.style.display = "inline-block";
+    }
+    if (index < max) {
+        r.style.display = "inline-block";
+    }
+    myimage.src = `${images[index - 1]}`;
 }
-
-// HTML-de onclick="right()" ile cagirilir
+if (myimage) left();
+// Slide: növbəti şəkilə keçir
 function right() {
-    if (currentSlide < LAST_SLIDE) currentSlide++;
-    updateSlider();
+    if (index < max) {
+        index++;
+    }
+    if (index == max) {
+        r.style.display = "none";
+    }
+    else {
+        r.style.display = "inline-block";
+    }
+    if (index > min) {
+        l.style.display = "inline-block";
+    }
+    myimage.src = `${images[index - 1]}`;
 }
-
-// Avtomatik slayd: 4 saniyeden bir novbeti sekil
+let hasAdded = false;
+if (myimage) Slide();
+// Slide: şəkilləri avtomatik dəyişir
 function Slide() {
-    clearInterval(slideTimer);   // evvelki timer varsa legv et (iki timer toqqusmasin)
-
-    slideTimer = setInterval(() => {
-        currentSlide++;
-        if (currentSlide > LAST_SLIDE) currentSlide = FIRST_SLIDE; // sondan sonra yene basa qayit
-        updateSlider();
-    }, 4000);
+    clear = setInterval(() => {
+        if (index == max) {
+            index = 0;
+        }
+        if (index == min) {
+            l.style.display = "none";
+        }
+        if (!hasAdded) {
+            myimage.classList.remove("animate__lightSpeedInRight");
+            myimage.classList.add("animate__lightSpeedOutLeft");
+            setTimeout(() => {
+                right();
+            }, 1000);
+        }
+        else {
+            myimage.classList.add("animate__lightSpeedInRight");
+            myimage.classList.remove("animate__lightSpeedOutLeft");
+        }
+        hasAdded=!hasAdded;
+    }, 2000);
 }
-
-// Mouse slider-in ustune gelende avtomatik kecid dayansin
+var clear;
+// Slide: mouse üzərinə gələndə dayandırır
 function MouseMove() {
-    clearInterval(slideTimer);
+    clearTimeout(clear);
 }
-
-// Mouse cixanda yeniden baslasin
+// Slide: mouse çıxanda yenidən başladır
 function MouseOut() {
     Slide();
 }
+//slide
 
-// Sehife acilanda ilk sekli goster ve avtomatik kecidi bashlat
-updateSlider();
-Slide();
-
-
-/* =====================================================================
-   4. MEHSULLARI JSON FAYLINDAN YUKLEMEK
-   ---------------------------------------------------------------------
-   fetch() -> serverden/fayldan melumat isteyir. Promise qaytarir,
-   ona gore .then() zencirleri istifade olunur.
-   ===================================================================== */
+// JSON faylından məhsulları və kataloqu oxuyur
 function GetProducts() {
     fetch("api/products.json")
-        .then(response => {
-            // response.ok false-dursa (meselen 404) xeta at
-            if (!response.ok) throw new Error("JSON file not found!");
-            return response.json();          // cavabi JS obyektine cevir
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("JSON file not found!");
+            }
+            return response.json();
         })
-        .then(data => {
-            allProducts = data.products || []; // data.products yoxdursa bos massiv
-            ShowProducts(allProducts);         // hamisini ekrana cixar
+        .then(function (data) {
+            // Kataloq məlumatları
+            CATALOG = data.catalog || {};
+            // Məhsulları massivdə saxla
+            allProducts = data.products || [];
+            // Şəkli olmayan məhsullara şəkil əlavə et
+            for (let i = 0; i < allProducts.length; i++) {
+                const product = allProducts[i];
+                if (!product.image) {
+                    product.image = MakeArt(
+                        product.color,
+                        product.category
+                    );
+                }
+                // Stok sayı (count) varsa, inStock ondan təyin olunur (count müştəriyə göstərilmir)
+                if (typeof product.count === "number") {
+                    product.inStock = product.count > 0;
+                }
+                // Alınmış məhsulların qalıq sayını tətbiq et
+                if (stockData[product.id] !== undefined) {
+                    product.count = stockData[product.id];
+                    product.inStock = product.count > 0;
+                }
+            }
+            // Məhsullar yükləndi
+            OnProductsReady();
         })
-        .catch(error => {
-            // Yuxaridaki istenilen yerde xeta olsa bura isleyir
-            console.error("Error:", error);
-            searchStatus.textContent = "Products could not be loaded.";
+        .catch(function (error) {
+            console.log("Error:", error);
+            if (location.protocol === "file:") {
+                ShowMessage(
+                    "Open the site with a local server, not by double-clicking the file."
+                );
+            } else {
+                ShowMessage("Products could not be loaded.");
+            }
         });
 }
-
-
-/* =====================================================================
-   5. MEHSULLARI EKRANDA GOSTERMEK
-   ---------------------------------------------------------------------
-   Verilen siyahidaki (list) her mehsul ucun HTML kart yaradir.
-   ===================================================================== */
-function ShowProducts(list) {
-    productsContainer.innerHTML = "";   // evvelkileri temizle
-
-    // Siyahi bosdursa mesaj goster ve dayan
-    if (list.length === 0) {
-        productsContainer.innerHTML = `<div class="no-results">No products found.</div>`;
-        return;
+// Məhsullar gələndən sonra səhifəni hazırlayır
+function OnProductsReady() {
+    if (PAGE === "home") {
+        const params = new URLSearchParams(location.search);
+        // URL-dən katalog seçimini götür
+        if (params.get("main") && params.get("group")) {
+            selectedCatalogItem = {
+                main: params.get("main"),
+                group: params.get("group"),
+                item: params.get("item") || null
+            };
+        }
+        // URL-dən axtarış sözünü götür
+        if (params.get("q") && searchInput) {
+            searchInput.value = params.get("q");
+        }
+        SearchProducts();
+        // URL parametrləri varsa məhsullara keç
+        if (params.toString()) {
+            const container = document.getElementById("products-container");
+            if (container) {
+                container.scrollIntoView();
+            }
+        }
     }
+    else if (PAGE === "favorites") {
+        RenderFavorites();
+    }
+    else if (PAGE === "basket") {
+        RenderBasket();
+    }
+}
+// Xəta və ya məlumat mesajı göstərir
+function ShowMessage(message) {
+    if (searchStatus) {
+        searchStatus.textContent = message;
+    }
+    else {
+        const root = document.getElementById("basket-root");
+        if (root) {
+            root.innerHTML = `<div class="empty-state">${message}</div>`;
+        }
+    }
+}
 
-    // list.map(...) -> her mehsulu HTML string-e cevirir
-    // .join("")     -> hamisini bir uzun string edir
-    // `${...}`      -> template literal, icine deyisen yazmaq olur
-    productsContainer.innerHTML = list.map(product => `
-        <div class="product-card ${product.inStock ? "" : "out-of-stock"}">
+/* ===== 8. MƏHSULLARI EKRANA ÇIXARMAQ ===== */
+// Səbət düyməsinin yazısını qaytarır
+function BasketLabel(product) {
+    if (!product.inStock) {
+        return "Unavailable";
+    }
+    const quantity = basketItems[product.id] || 0;
+    if (quantity > 0) {
+        return `In Basket ×${quantity} +`;
+    }
+    return "Add Basket";
+}
+// Sevimli düyməsinin yazısını qaytarır
+function FavLabel(id) {
+    if (favoriteIds.has(id)) {
+        return "♥ Saved";
+    }
+    return "♥ Favorite";
+}
+// Məhsulun xüsusiyyətlərini göstərir
+function RenderFeatures(features = {}) {
+    let html = "";
+    for (const key in features) {
+        html += `
+            <p>
+                <strong>${key}:</strong>
+                ${features[key]}
+            </p>
+        `;
+    }
+    return html;
+}
+// Bir məhsul kartı yaradır
+function ProductCard(product) {
+    let stockText = "Out of Stock";
+    let stockClass = "stock-out";
+    let cardClass = "out-of-stock";
+    if (product.inStock) {
+        stockText = "In Stock";
+        stockClass = "stock-in";
+        cardClass = "";
+    }
+    const html = `
+        <div class="product-card ${cardClass}">
             <img src="${product.image}" alt="${product.name}">
-            <h3>${product.brand}</h3>
+            <h3>${product.gender} · ${product.sub}</h3>
             <p>${product.name}</p>
             <h4>${product.price} ${product.currency}</h4>
             <p>Category: ${product.category}</p>
-            <p class="stock ${product.inStock ? "stock-in" : "stock-out"}">
-                ${product.inStock ? "In Stock" : "Out of Stock"}
+            <p class="stock ${stockClass}">
+                ${stockText}
             </p>
-
             <div class="product-features">
-                ${renderFeatures(product.features)}
+                ${RenderFeatures(product.features)}
             </div>
-
-            <button class="basket-btn" onclick="AddBasket(${product.id})"
-                ${product.inStock ? "" : "disabled"}>
-                ${product.inStock ? "Add Basket" : "Unavailable"}
+            <button class="basket-btn"
+                    data-basket="${product.id}"
+                    onclick="AddBasket(${product.id})"
+                    ${product.inStock ? "" : "disabled"}>
+                ${BasketLabel(product)}
             </button>
-            <button class="favorite-btn" onclick="AddFavorite(${product.id})">♥ Favorite</button>
+            <button class="favorite-btn"
+                    data-fav="${product.id}"
+                    onclick="AddFavorite(${product.id})">
+                ${FavLabel(product.id)}
+            </button>
         </div>
-    `).join("");
+    `;
+    return html;
+}
+// Bütün məhsulları ekrana çıxarır
+function ShowProducts(list) {
+    if (!productsContainer) return;
+    currentList = list;
+    productsContainer.innerHTML = "";
+    // Məhsul yoxdursa
+    if (list.length === 0) {
+        productsContainer.innerHTML = `
+            <div class="no-results">
+                No products found.
+            </div>
+        `;
+        return;
+    }
+    let html = "";
+    for (let i = 0; i < list.length; i++) {
+        html += ProductCard(list[i]);
+    }
+    productsContainer.innerHTML = html;
 }
 
-// Mehsulun xususiyyetlerini (RAM, Storage ...) <p> setirlerine cevirir
-// Object.entries({a:1}) -> [["a",1]]  (acar-deyer cütleri)
-function renderFeatures(features = {}) {
-    return Object.entries(features)
-        .map(([key, value]) => `<p><strong>${key}:</strong> ${value}</p>`)
-        .join("");
+/* ===== 9. AXTARIŞ SİSTEMİ ===== */
+// Menyudan seçilmiş bölməyə görə məhsulları tapır
+function GetBaseList() {
+    if (!selectedCatalogItem) {
+        return allProducts;
+    }
+    const main = selectedCatalogItem.main;
+    const group = selectedCatalogItem.group;
+    const item = selectedCatalogItem.item;
+    const filtered = allProducts.filter(function (product) {
+        // Əsas bölmə
+        if (product.gender !== main) {
+            return false;
+        }
+        // Kateqoriya
+        if (product.category !== group) {
+            return false;
+        }
+        // Alt kateqoriya
+        if (item && product.sub !== item) {
+            return false;
+        }
+        return true;
+    });
+    return filtered;
 }
-
-
-/* =====================================================================
-   6. AXTARIS
-   ---------------------------------------------------------------------
-   Istifadecinin yazdigi sözlere göre brand, name, category sahelerinde
-   axtarir. Bütün sözler tapilmalidir (AND mentiqi).
-   ===================================================================== */
-const SEARCH_FIELDS = ["brand", "name", "category"];
-
+// Axtarış nəticəsinin sayını və başlığını göstərir
+function UpdateStatus(count) {
+    if (!searchStatus) return;
+    const query = searchInput ? searchInput.value.trim() : "";
+    let path = "";
+    if (selectedCatalogItem) {
+        path = [
+            selectedCatalogItem.main,
+            selectedCatalogItem.group,
+            selectedCatalogItem.item
+        ].filter(Boolean).join(" / ");
+    }
+    if (path || query) {
+        searchStatus.textContent =
+            `${path}${path && query ? " · " : ""}` +
+            `${query ? '"' + query + '"' : ""}` +
+            ` — ${count} product(s)`;
+    } else {
+        searchStatus.textContent = "";
+    }
+}
+// Məhsulları axtarır
 function SearchProducts() {
-    // trim() -> evvel/sonundaki bosluqlari silir, toLowerCase() -> kicik herf
-    const query = searchInput.value.trim().toLowerCase();
+    // Home səhifəsində deyiliksə
+    if (PAGE !== "home") {
+        GoToHomePage();
+        return;
+    }
+    const query = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+    // Axtarış sözlərini ayır
+    const queryWords = query ? query.split(/\s+/) : [];
+    // İlk öncə menyu seçiminə görə məhsulları götür
+    const baseList = GetBaseList();
+    const foundProducts = baseList.filter(function (product) {
+        const productText = [
+            product.gender,
+            product.name,
+            product.category,
+            product.sub
+        ].join(" ").toLowerCase();
+        // Bütün axtarış sözləri tapılmalıdır
+        for (let i = 0; i < queryWords.length; i++) {
+            if (!productText.includes(queryWords[i])) {
+                return false;
+            }
+        }
+        return true;
+    });
+    UpdateStatus(foundProducts.length);
+    ShowProducts(foundProducts);
+}
+// Başqa səhifədən ana səhifəyə keçir
+function GoToHomePage() {
+    const query = searchInput ? searchInput.value.trim() : "";
+    if (query) {
+        location.href = `index.html?q=${encodeURIComponent(query)}`;
+    } else {
+        location.href = "index.html";
+    }
+}
 
-    // Input bosdursa: katalog secilibse onu goster, yoxsa hamisini
-    if (query === "") {
-        if (selectedCatalogItem) {
-            FilterCatalog(selectedCatalogItem);
-        } else {
-            searchStatus.textContent = "";
-            ShowProducts(allProducts);
+/* ===== 10. KATALOQ FİLTER ===== */
+// Menyudan seçilən bölməyə görə məhsulları filtrləyir
+function FilterCatalog(item) {
+    selectedCatalogItem = item;
+    if (searchInput) {
+        searchInput.value = "";
+    }
+    SearchProducts();
+    const container = document.getElementById("products-container");
+    if (container) {
+        container.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+/* ===== 11. SEARCH VƏ CATALOG HADİSƏLƏRİ ===== */
+// Menyudan seçim
+document.addEventListener("catalog:select", function (event) {
+    const main = event.detail.main;
+    const group = event.detail.group;
+    const item = event.detail.item;
+    // Başqa səhifədəyiksə home-a keç
+    if (PAGE !== "home") {
+        let url =
+            `index.html?main=${encodeURIComponent(main)}` +
+            `&group=${encodeURIComponent(group)}`;
+        if (item) {
+            url += `&item=${encodeURIComponent(item)}`;
+        }
+        location.href = url;
+        return;
+    }
+    FilterCatalog(event.detail);
+});
+// Bütün məhsulları göstər
+document.addEventListener("catalog:all", function () {
+    if (PAGE !== "home") {
+        location.href = "index.html";
+        return;
+    }
+    selectedCatalogItem = null;
+    if (searchInput) {
+        searchInput.value = "";
+    }
+    SearchProducts();
+});
+// Axtarış üçün debounce
+let searchTimer;
+if (searchInput) {
+    searchInput.addEventListener("input", function () {
+        if (PAGE !== "home") return;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+            SearchProducts();
+        }, 200);
+    });
+    // Enter basıldıqda axtar
+    searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            clearTimeout(searchTimer);
+            SearchProducts();
+        }
+    });
+}
+// Search düyməsi
+if (searchButton) {
+    searchButton.addEventListener("click", function () {
+        clearTimeout(searchTimer);
+        SearchProducts();
+    });
+}
+
+/* ===== 12. SƏBƏT VƏ SEVİMLİLƏR ===== */
+// Məlumatları localStorage-a yazır
+function SaveState() {
+    store.set("quickbuy-basket", basketItems);
+    store.set("quickbuy-favs", [...favoriteIds]);
+}
+// Header-dəki məhsul saylarını yeniləyir
+function UpdateCounts() {
+    let total = 0;
+    // Səbətdəki bütün məhsulların sayını hesabla
+    for (const id in basketItems) {
+        total += basketItems[id];
+    }
+    const basketCount = document.getElementById("basket-count");
+    const favCount = document.getElementById("fav-count");
+    if (basketCount) {
+        basketCount.textContent = total;
+    }
+    if (favCount) {
+        favCount.textContent = favoriteIds.size;
+    }
+}
+// Məhsul kartındakı düymələri yeniləyir
+function RefreshCardButtons(id) {
+    const product = allProducts.find(function (p) {
+        return p.id === id;
+    });
+    if (!product) return;
+    const basketButtons = document.querySelectorAll(
+        `[data-basket="${id}"]`
+    );
+    const favoriteButtons = document.querySelectorAll(
+        `[data-fav="${id}"]`
+    );
+    basketButtons.forEach(function (button) {
+        button.textContent = BasketLabel(product);
+    });
+    favoriteButtons.forEach(function (button) {
+        button.textContent = FavLabel(id);
+    });
+}
+// Səbətə məhsul əlavə edir
+function AddBasket(id) {
+    const product = allProducts.find(function (p) {
+        return p.id === id;
+    });
+    // Məhsul yoxdursa və ya stokda deyilsə
+    if (!product || !product.inStock) {
+        return;
+    }
+    // Səbətdəki say stok sayını (count) keçməsin
+    if ((basketItems[id] || 0) >= product.count) {
+        return;
+    }
+    // Səbətdə varsa sayını artır
+    if (basketItems[id]) {
+        basketItems[id]++;
+    } else {
+        basketItems[id] = 1;
+    }
+    SaveState();
+    UpdateCounts();
+    RefreshCardButtons(id);
+}
+// Sevimlilərə əlavə edir və ya silir
+function AddFavorite(id) {
+    if (favoriteIds.has(id)) {
+        favoriteIds.delete(id);
+    } else {
+        favoriteIds.add(id);
+    }
+    SaveState();
+    UpdateCounts();
+    RefreshCardButtons(id);
+    // Favorites səhifəsində məhsul silinibsə siyahını yenilə
+    if (PAGE === "favorites") {
+        RenderFavorites();
+    }
+}
+
+/* ===== 13. FAVORITES SƏHİFƏSİ ===== */
+// Sevimli məhsulları səhifədə göstərir
+function RenderFavorites() {
+    const favoriteProducts = [];
+    // Bütün məhsulları yoxla
+    for (let i = 0; i < allProducts.length; i++) {
+        const product = allProducts[i];
+        if (favoriteIds.has(product.id)) {
+            favoriteProducts.push(product);
+        }
+    }
+    if (searchStatus) {
+        searchStatus.textContent = favoriteProducts.length
+            ? `${favoriteProducts.length} saved item(s)`
+            : "";
+    }
+    // Sevimli məhsul yoxdur
+    if (favoriteProducts.length === 0) {
+        currentList = null;
+        if (productsContainer) {
+            productsContainer.innerHTML = `
+                <div class="no-results">
+                    You have no favorites yet.
+                    <br>
+                    <a href="index.html">Browse products</a>
+                </div>
+            `;
         }
         return;
     }
-
-    // "iphone pro" -> ["iphone", "pro"]   (\s+ = bir ve ya cox bosluq)
-    const queryWords = query.split(/\s+/);
-
-    const found = allProducts.filter(product => {
-        // brand + name + category-ni bir text-e birlesdir
-        const productText = SEARCH_FIELDS
-            .map(field => product[field] || "")
-            .join(" ")
-            .toLowerCase();
-
-        // every -> BÜTÜN sözler textde olmalidir
-        return queryWords.every(w => productText.includes(w));
-    });
-
-    searchStatus.textContent = `${found.length} result(s) found`;
-    ShowProducts(found);
+    ShowProducts(favoriteProducts);
 }
 
-
-/* =====================================================================
-   7. KATALOQ ILE SUZGEC (FILTER)
-   ---------------------------------------------------------------------
-   Istifadeci katalogdan bir madde secende (meselen "Gaming")
-   bu funksiya mehsullari suzur.
-   item = { main: "Computer & PC", group: "Laptops", item: "Gaming" }
-   ===================================================================== */
-function FilterCatalog(item) {
-    selectedCatalogItem = item;   // secimi yadda saxla
-    searchInput.value = "";       // axtaris inputunu temizle
-
-    const selected = item.item.toLowerCase();
-
-    const found = allProducts.filter(product => {
-        // Mehsulun butun aidiyyat sahelerini birlesdir
-        const searchableText = [
-            product.brand,
-            product.name,
-            product.category,
-            product.subcategory,
-            product.type
-        ]
-            .filter(Boolean)   // undefined/bos olanlari at
-            .join(" ")
-            .toLowerCase();
-
-        return searchableText.includes(selected);
-    });
-
-    searchStatus.textContent =
-        `${item.main} / ${item.group} / ${item.item} — ${found.length} product(s)`;
-    ShowProducts(found);
-}
-
-
-/* =====================================================================
-   8. HADISELERI (EVENT) DINLEMEK
-   ===================================================================== */
-
-// --- Kataloqdan gelen xususi hadiseler (asagidaki catalog-menu gönderir) ---
-// "catalog:select" -> istifadeci bir madde secdi
-document.addEventListener("catalog:select", event => {
-    FilterCatalog(event.detail);   // detail = { main, group, item }
-});
-
-// "catalog:all" -> "All Products" duymesi basildi
-document.addEventListener("catalog:all", () => {
-    selectedCatalogItem = null;
-    searchInput.value = "";
-    searchStatus.textContent = "";
-    ShowProducts(allProducts);
-});
-
-// --- Axtaris hadiseleri ---
-// DEBOUNCE: Her herf yazanda yox, yazmagi dayandirandan 200ms sonra axtar.
-// Bu, lazimsiz cox axtarisin qarsisini alir (performans).
-let searchTimer;
-
-searchInput.addEventListener("input", () => {
-    clearTimeout(searchTimer);                 // evvelki gozlemeni legv et
-    searchTimer = setTimeout(SearchProducts, 200);
-});
-
-// Enter basilanda gozlemeden derhal axtar
-searchInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        clearTimeout(searchTimer);
-        SearchProducts();
+/* ===== 14. BASKET SƏHİFƏSİ ===== */
+// Səbətdəki məhsulları və ümumi məbləği göstərir
+function RenderBasket() {
+    const root = document.getElementById("basket-root");
+    const sub = document.getElementById("basket-sub");
+    if (!root || !sub) return;
+    const rows = [];
+    // Səbətdəki məhsulları tap
+    for (const id in basketItems) {
+        const quantity = basketItems[id];
+        const product = allProducts.find(function (p) {
+            return p.id === Number(id);
+        });
+        if (product && quantity > 0) {
+            rows.push({
+                product: product,
+                qty: quantity
+            });
+        }
     }
-});
-
-// Axtar duymesine basilanda
-searchButton.addEventListener("click", () => {
-    clearTimeout(searchTimer);
-    SearchProducts();
-});
-
-
-/* =====================================================================
-   9. SEBET VE SEVIMLILER (hele yalniz konsola yazir)
-   ---------------------------------------------------------------------
-   Real sebet mentiqi hele yoxdur. Bura gelecekde elave olunacaq.
-   ===================================================================== */
-function AddBasket(id) {
-    // Elave tehlukesizlik: stokda olmayan mehsul sebete dusmesin
-    const product = allProducts.find(p => p.id === id);
-    if (!product || !product.inStock) return;
-
-    console.log("Basket Product ID:", id);
-}
-
-function AddFavorite(id) {
-    console.log("Favorite Product ID:", id);
-}
-
-
-/* =====================================================================
-   10. KATALOQ MELUMATI
-   ---------------------------------------------------------------------
-   Struktur:  Esas bolme -> Qrup -> Maddeler
-   Menyu bu obyektden avtomatik yaradilir. Yeni bolme elave etmek
-   ucun yalniz bura yazmaq kifayetdir.
-   ===================================================================== */
-const CATALOG = {
-    "Phone": {
-        "Smartphones": ["Apple", "Samsung", "Xiaomi", "Honor", "Huawei", "OPPO", "Google", "Nokia", "ASUS", "Nothing", "Poco", "Redmi"],
-    },
-    "Computer & PC": {
-        "Laptops": ["Apple", "Dell", "HP", "Lenovo", "ASUS", "Acer", "MSI", "Microsoft", "Razer", "Samsung", "Huawei", "Honor", "Xiaomi", "Gigabyte", "Alienware", "Monster", "Casper"]
-    },
-    "Watches": {
-        "Watch": ["Apple", "Samsung", "Xiaomi", "Huawei", "Honor", "Google", "OPPO", "Casio"]
-
+    // Səbət boşdursa
+    if (rows.length === 0) {
+        sub.textContent = "";
+        root.innerHTML = `
+            <div class="empty-state">
+                Your basket is empty.
+                <br>
+                <a href="index.html">Continue shopping</a>
+            </div>
+        `;
+        return;
     }
-};
+    // Səbətin məlumatları
+    let count = 0;
+    let subtotal = 0;
+    const currency = rows[0].product.currency;
+    for (let i = 0; i < rows.length; i++) {
+        const product = rows[i].product;
+        const quantity = rows[i].qty;
+        count += quantity;
+        subtotal += product.price * quantity;
+    }
+    // Çatdırılma haqqı
+    let delivery = 5;
+    if (subtotal >= 100) {
+        delivery = 0;
+    }
+    sub.textContent = `${count} item(s)`;
+    // Səbət məhsullarını HTML-ə çevir
+    let productsHTML = "";
+    for (let i = 0; i < rows.length; i++) {
+        const product = rows[i].product;
+        const quantity = rows[i].qty;
+        productsHTML += `
+            <div class="basket-row">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="br-info">
+                    <span class="tag">
+                        ${product.gender} · ${product.sub}
+                    </span>
+                    <h3>${product.name}</h3>
+                    <p>${product.price} ${product.currency} each</p>
+                </div>
+                <div class="qty">
+                    <button type="button"
+                            onclick="ChangeQty(${product.id}, -1)"
+                            aria-label="Decrease">
+                        −
+                    </button>
+                    <span>${quantity}</span>
+                    <button type="button"
+                            onclick="ChangeQty(${product.id}, 1)"
+                            aria-label="Increase">
+                        +
+                    </button>
+                </div>
+                <div class="br-price">
+                    ${product.price * quantity} ${product.currency}
+                </div>
+                <button type="button"
+                        class="remove"
+                        onclick="RemoveFromBasket(${product.id})"
+                        aria-label="Remove">
+                    ✕
+                </button>
+            </div>
+        `;
+    }
+    // Səbətin ümumi HTML-i
+    root.innerHTML = `
+        <div class="basket-layout">
+            <div>
+                ${productsHTML}
+            </div>
+            <aside class="summary">
+                <h2>Order summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>${subtotal} ${currency}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span>
+                        ${delivery === 0 ? "Free" : delivery + " " + currency}
+                    </span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>${subtotal + delivery} ${currency}</span>
+                </div>
+                <button type="button"
+                        class="checkout-btn"
+                        onclick="Buy()">
+                    Buy
+                </button>
+                <button type="button"
+                        class="clear-btn"
+                        onclick="ClearBasket()">
+                    Clear basket
+                </button>
+                <p class="summary-note" id="summary-note"></p>
+            </aside>
+        </div>
+    `;
+}
+// Səbətdə məhsulun sayını dəyişir
+function ChangeQty(id, delta) {
+    let quantity = basketItems[id] || 0;
+    quantity += delta;
+    // Say stok sayını (count) keçməsin
+    const product = allProducts.find(function (p) {
+        return p.id === id;
+    });
+    if (product && quantity > product.count) {
+        return;
+    }
+    if (quantity <= 0) {
+        delete basketItems[id];
+    } else {
+        basketItems[id] = quantity;
+    }
+    SaveState();
+    UpdateCounts();
+    RenderBasket();
+}
+// Məhsulu səbətdən silir
+function RemoveFromBasket(id) {
+    delete basketItems[id];
+    SaveState();
+    UpdateCounts();
+    RenderBasket();
+}
+// Səbəti tam təmizləyir
+function ClearBasket() {
+    basketItems = {};
+    SaveState();
+    UpdateCounts();
+    RenderBasket();
+}
+// Buy düyməsi: alınan məhsulların sayını stokdan çıxır, count 0 olanda inStock false edir
+function Buy() {
+    for (const id in basketItems) {
+        const product = allProducts.find(function (p) {
+            return p.id === Number(id);
+        });
+        if (!product) continue;
+        // Alınan say stokdakından çox ola bilməz
+        const bought = Math.min(basketItems[id], product.count);
+        product.count -= bought;
+        // Məhsul bitdisə inStock false olur
+        if (product.count <= 0) {
+            product.count = 0;
+            product.inStock = false;
+        }
+        // Qalan sayı yadda saxla
+        stockData[product.id] = product.count;
+    }
+    store.set("quickbuy-stock", stockData);
+    // Səbəti təmizlə
+    basketItems = {};
+    SaveState();
+    UpdateCounts();
+    // Uğurlu alış mesajı
+    const root = document.getElementById("basket-root");
+    const sub = document.getElementById("basket-sub");
+    if (sub) {
+        sub.textContent = "";
+    }
+    if (root) {
+        root.innerHTML = `
+            <div class="empty-state">
+                Thank you! Your purchase was successful.
+                <br>
+                <a href="index.html">Continue shopping</a>
+            </div>
+        `;
+    }
+}
 
-
-
-
-
-
-
-
-
+/* ===== 17. DARK / LIGHT THEME ===== */
 (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('theme-toggle');
-    var label = document.getElementById('theme-label');
-
-    function apply(theme) {
-        root.setAttribute('data-theme', theme);
-        // Düymənin yazısı: basanda hansı rejimə keçəcəyini göstərir
-        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
-        try { localStorage.setItem('quickbuy-theme', theme); } catch (e) { }
+    const root = document.documentElement;
+    const button = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    const year = document.getElementById("year");
+    // Temanı tətbiq edir
+    function ApplyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (label) {
+            label.textContent =
+                theme === "dark" ? "Light" : "Dark";
+        }
+        try {
+            localStorage.setItem("quickbuy-theme", theme);
+        } catch (error) {
+            console.log("Theme storage error:", error);
+        }
     }
-
-    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-
-    btn.addEventListener('click', function () {
-        apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Səhifə açılanda əvvəlcə saxlanmış temanı localStorage-dan oxu
+    let savedTheme = "dark";
+    try {
+        if (localStorage.getItem("quickbuy-theme") === "light") {
+            savedTheme = "light";
+        }
+    } catch (error) {
+        console.log("Theme read error:", error);
+    }
+    ApplyTheme(savedTheme);
+    // Tema düyməsinə klik
+    if (button) {
+        button.addEventListener("click", function () {
+            const currentTheme = root.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                ApplyTheme("light");
+            } else {
+                ApplyTheme("dark");
+            }
+        });
+    }
+    // Cari ili göstər
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 })();
 
-
-/* =====================================================================
-   11. HTML ELEMENT YARADAN KOMEKCI FUNKSIYA
-   ---------------------------------------------------------------------
-   el("div", { className: "x" }, "salam")  ->  <div class="x">salam</div>
-   tag   = element adi
-   props = xususiyyetler (className, textContent, href ...)
-   kids  = icindeki usaq elementler / yazilar
-   ...kids -> istenilen sayda arqument qebul edir (rest parametr)
-   ===================================================================== */
-const el = (tag, props = {}, ...kids) => {
-    const element = Object.assign(document.createElement(tag), props);
+/* ===== 18. HTML ELEMENT YARATMA FUNKSİYASI ===== */
+// JavaScript ilə HTML elementi yaradır
+function el(tag, props = {}, ...kids) {
+    const element = document.createElement(tag);
+    Object.assign(element, props);
     element.append(...kids);
     return element;
-};
+}
 
-
-/* =====================================================================
-   12. XUSUSI KOMPONENT: <catalog-menu>
-   ---------------------------------------------------------------------
-   Custom Element = oz HTML teqini yaratmaq. HTML-de
-   <catalog-menu> ... </catalog-menu> yazilanda bu sinif isleyir.
-   connectedCallback -> teq sehifeye elave olunanda avtomatik cagirilir.
-   Menyu: sol terefde esas bolmeler, sagda qruplar ve maddeler.
-   ===================================================================== */
+/* ===== 19. CATALOG MENU COMPONENT ===== */
 customElements.define("catalog-menu", class extends HTMLElement {
+    // Menyu səhifəyə əlavə olunanda işə düşür
     connectedCallback() {
-        // display: contents -> bu teqin ozu layout-a tesir etmesin
         this.style.display = "contents";
-
-        // Menyunu acan duyme (HTML-de id="catalog" olmalidir)
-        const btn = this.querySelector("#catalog");
-        if (!btn) return;   // duyme yoxdursa hec ne etme
-
-        const mainNames = Object.keys(CATALOG); // ["Electronics", "Phone", "Computer & PC"]
-
-        // SOL SIYAHI: esas bolme duymeleri
-        const list = el("ul", { className: "cm-list" },
-            ...mainNames.map(name =>
-                el("li", {},
-                    el("button", { type: "button", textContent: name })
-                )
-            )
-        );
-
-        // SAG HISSE: secilen bolmenin qruplari burada gorsenir
-        const sub = el("div", { className: "cm-sub" });
-
-        // "All Products" duymesi
+        const nav = this.querySelector("#main-nav");
+        if (!nav) return;
+        const navButtons = [...nav.querySelectorAll("button")];
+        // Menyu hansı elementin içində yerləşir?
+        const host = this.closest(".container") || document.body;
+        // Menyu elementlərini yarat
+        const list = el("ul", {
+            className: "cm-list"
+        });
+        const sub = el("div", {
+            className: "cm-sub"
+        });
+        const panel = el("nav", {
+            className: "cm-panel",
+            id: "catalog-panel",
+            hidden: true,
+            ariaLabel: "Product catalog"
+        }, list, sub);
         const allButton = el("button", {
             type: "button",
             className: "cm-all",
             textContent: "All Products"
         });
-
-        // Butun menyunun qabi (panel)
-        const panel = el("nav", {
-            className: "cm-panel",
-            id: "catalog-panel",
-            hidden: true,                  // evvelce gizlidir
-            ariaLabel: "Product catalog"   // ekran oxuyucular ucun
-        }, list, sub);
-
-        // Menyu acilanda arxa fon (kenara basanda baglanir)
-        const overlay = el("div", {
-            className: "cm-overlay",
-            hidden: true,
-            ariaHidden: "true"
-        });
-
-        // --- Secilen esas bolmenin mezmununu sagda gostermek ---
-        function showMain(mainName) {
-            // Aktiv duymeye "active" class-i ver, digerlerinden al
-            list.querySelectorAll("button").forEach(button => {
-                button.classList.toggle("active", button.textContent === mainName);
+        let openMain = null;
+        let closeTimer;
+        // Kateqoriyanın alt məhsullarını göstərir
+        function ShowGroup(group) {
+            if (!openMain || !CATALOG[openMain]) return;
+            list.querySelectorAll("button").forEach(function (button) {
+                button.classList.toggle(
+                    "active",
+                    button.textContent === group
+                );
             });
-
-            // Her qrup ucun basliq + maddeler siyahisi
-            const content = el("div", { className: "cm-grid" },
-                ...Object.entries(CATALOG[mainName]).map(([group, items]) =>
-                    el("div", {},
-                        el("h3", { textContent: group }),
-                        el("ul", {},
-                            ...items.map(item =>
-                                el("li", {},
-                                    el("a", { href: "#", textContent: item })
-                                )
-                            )
-                        )
-                    )
-                )
+            const items = CATALOG[openMain][group];
+            if (!items) return;
+            // Alt kateqoriya düyməsi yaradır
+            function MakeItem(text, item, extra = "") {
+                const button = el("button", {
+                    type: "button",
+                    className: "cm-item " + extra,
+                    textContent: text
+                });
+                button.dataset.group = group;
+                button.dataset.item = item;
+                return button;
+            }
+            // Bütün alt kateqoriyaları yarat
+            const itemButtons = [];
+            itemButtons.push(
+                MakeItem(`All ${group}`, "", "cm-item-all")
             );
-
-            // replaceChildren -> sagdaki köhne mezmunu yenisi ile evez edir
+            for (let i = 0; i < items.length; i++) {
+                itemButtons.push(
+                    MakeItem(items[i], items[i])
+                );
+            }
             sub.replaceChildren(
-                el("h2", { textContent: mainName }),
-                content,
+                el("h2", {
+                    textContent: `${openMain} · ${group}`
+                }),
+                el("div", {
+                    className: "cm-grid"
+                }, ...itemButtons),
                 allButton
             );
         }
-
-        // --- Menyunu ac / bagla ---
-        function setOpen(open) {
-            if (open) {
-                // Paneli duymenin 8px asagisinda yerlesdir
-                const buttonPosition = btn.getBoundingClientRect();
-                panel.style.top = buttonPosition.bottom + 8 + "px";
-                showMain(mainNames[0]);    // ilk bolmeni defolt goster
+        // Əsas menyunu açır
+        function ShowMain(mainName) {
+            // JSON-da bu bölmə yoxdursa açma
+            if (!CATALOG[mainName]) return;
+            openMain = mainName;
+            // Aktiv düyməni dəyiş
+            navButtons.forEach(function (button) {
+                const isActive = button.dataset.main === mainName;
+                button.classList.toggle("open", isActive);
+                button.setAttribute(
+                    "aria-expanded",
+                    String(isActive)
+                );
+            });
+            // Kateqoriyaları götür
+            const groups = Object.keys(CATALOG[mainName]);
+            // Sol siyahını yarat
+            const groupElements = [];
+            for (let i = 0; i < groups.length; i++) {
+                const button = el("button", {
+                    type: "button",
+                    textContent: groups[i]
+                });
+                groupElements.push(
+                    el("li", {}, button)
+                );
             }
-
-            panel.hidden = !open;
-            overlay.hidden = !open;
-
-            btn.classList.toggle("active", open);
-            btn.setAttribute("aria-expanded", String(open)); // aksesibillik
+            list.replaceChildren(...groupElements);
+            panel.hidden = false;
+            // İlk kateqoriyanı göstər
+            if (groups.length > 0) {
+                ShowGroup(groups[0]);
+            }
         }
-
-        // Duymeye basanda: aciqdirsa bagla, baglidirsa ac
-        btn.addEventListener("click", () => {
-            const isOpen = btn.getAttribute("aria-expanded") === "true";
-            setOpen(!isOpen);
+        // Menyunu bağlayır
+        function CloseMenu() {
+            panel.hidden = true;
+            openMain = null;
+            navButtons.forEach(function (button) {
+                button.classList.remove("open");
+                button.setAttribute("aria-expanded", "false");
+            });
+        }
+        // Əsas menyu düymələrinin hadisələri
+        navButtons.forEach(function (button) {
+            // Mouse düymənin üstünə gələndə
+            button.addEventListener("mouseenter", function () {
+                clearTimeout(closeTimer);
+                ShowMain(button.dataset.main);
+            });
+            // Klaviatura ilə fokus
+            button.addEventListener("focus", function () {
+                ShowMain(button.dataset.main);
+            });
+            // Telefon üçün klik
+            button.addEventListener("click", function () {
+                ShowMain(button.dataset.main);
+            });
         });
-
-        // Sol siyahida bolmeye basanda sagda onun mezmununu goster
-        // EVENT DELEGATION: her duymeye ayri listener yox, ata elemente bir dene
-        list.addEventListener("click", event => {
+        // Sol kateqoriya siyahısı
+        list.addEventListener("mouseover", function (event) {
             const button = event.target.closest("button");
+            if (button) {
+                ShowGroup(button.textContent);
+            }
+        });
+        list.addEventListener("click", function (event) {
+            const button = event.target.closest("button");
+            if (button) {
+                ShowGroup(button.textContent);
+            }
+        });
+        // Alt kateqoriyaya klik
+        sub.addEventListener("click", function (event) {
+            const button = event.target.closest("button.cm-item");
             if (!button) return;
-            showMain(button.textContent);
+            document.dispatchEvent(
+                new CustomEvent("catalog:select", {
+                    detail: {
+                        main: openMain,
+                        group: button.dataset.group,
+                        item: button.dataset.item || null
+                    }
+                })
+            );
+            CloseMenu();
         });
-
-        // Sagda maddeye (link) basanda
-        sub.addEventListener("click", event => {
-            const link = event.target.closest("a");
-            if (!link) return;
-
-            event.preventDefault();  // href="#" sehifeni yuxari atmasin
-
-            const main = list.querySelector("button.active")?.textContent;       // aktiv esas bolme
-            const group = link.closest("ul")?.previousElementSibling?.textContent; // <h3> qrup adi
-            const item = link.textContent;                                        // maddenin adi
-
-            // Xususi hadise gonder -> yuxarida FilterCatalog bunu tutur
-            document.dispatchEvent(new CustomEvent("catalog:select", {
-                detail: { main, group, item }
-            }));
-
-            setOpen(false);
+        // All Products düyməsi
+        allButton.addEventListener("click", function () {
+            document.dispatchEvent(
+                new CustomEvent("catalog:all")
+            );
+            CloseMenu();
         });
-
-        // Kenara (overlay-e) basanda bagla
-        overlay.addEventListener("click", () => setOpen(false));
-
-        // Escape duymesi ile bagla
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") setOpen(false);
+        // Mouse headerdən çıxanda menyunu bağla
+        host.addEventListener("mouseenter", function () {
+            clearTimeout(closeTimer);
         });
-
-        // "All Products" -> filteri sifirla
-        allButton.addEventListener("click", () => {
-            document.dispatchEvent(new CustomEvent("catalog:all"));
-            setOpen(false);
+        host.addEventListener("mouseleave", function () {
+            closeTimer = setTimeout(CloseMenu, 200);
         });
-
-        // Overlay ve paneli sehifeye elave et
-        this.append(overlay, panel);
+        // Escape ilə menyunu bağla
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                CloseMenu();
+            }
+        });
+        // Menyunu HTML-ə əlavə et
+        host.append(panel);
     }
 });
 
-
-/* =====================================================================
-   13. BASLATMA
-   ---------------------------------------------------------------------
-   Sehife yuklenenda mehsullari serverden/JSON-dan cek.
-   ===================================================================== */
+/* ===== 20. LAYİHƏNİ BAŞLAT ===== */
+// Səhifə açılanda səbət və sevimli saylarını göstər
+UpdateCounts();
+// JSON-dan məhsulları yüklə
 GetProducts();
