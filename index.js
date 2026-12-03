@@ -332,7 +332,7 @@ function ProductCard(product) {
                     data-fav="${product.id}"
                     onclick="AddFavorite(${product.id})">
                 ${FavLabel(product.id)}
-            </button>
+            </button> 
         </div>
     `;
     return html;
