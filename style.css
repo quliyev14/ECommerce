@@ -392,63 +392,65 @@ header {
 
 
 
-/* ===== SLIDER ===== */
-/* Artıq ".container" ilə qarışmır: slider öz ".slider" klasını işlədir.
-   Bütün qaydalar yalnız slider-in içinə aiddir. */
+/* ===== SLIDER =====
+   Tam CSS: JS və düymə yoxdur. 7 slide (6 şəkil + birincinin kopyası) yan-yana düzülüb,
+   @keyframes zolağı hər 3 saniyədən bir sola sürüşdürür. Mouse üstündə dayanır.
+   Zolaq eni = slide sayı x 100%  (7 x 100% = 700%), hər slide = 100% / 7.
+   Başqa say üçün: width, flex və keyframes-dəki -14.2857% addımını yenidən hesabla. */
 
 .slider {
     position: relative;
     width: 100%;
     max-width: 1200px;
     margin: 30px auto;
-    overflow: hidden;            /* animasiya zamanı şəkil kənara çıxmasın */
+    overflow: hidden;
     border-radius: 18px;
-    text-align: center;
     line-height: 0;
     user-select: none;
 }
 
-.slider img {
+.slides {
+    display: flex;
+    width: 700%;
+    animation: slides-move 18s infinite ease-in-out;   /* 6 şəkil x 3 saniyə */
+}
+
+.slider:hover .slides {
+    animation-play-state: paused;
+}
+
+.slide {
+    flex: 0 0 calc(100% / 7);
+}
+
+.slide img {
     display: block;
     width: 100%;
     height: auto;
     -webkit-user-drag: none;
+    /* Şəkillərin ölçüsü fərqlidirsə, bunları aç:
+       aspect-ratio: 16 / 6;
+       object-fit: cover; */
 }
 
-.slider i {
-    z-index: 10;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    border: 1px solid white;
-    opacity: 0.5;
-    padding: 0;
-    margin: 0;
-    border-radius: 10px;
-    line-height: 0;
-    transition: opacity .25s;
+/* Hər addım: ~2.4 saniyə dayanır, ~0.6 saniyə sürüşür */
+@keyframes slides-move {
+    0%, 13.33%      { transform: translateX(0); }
+    16.67%, 30%     { transform: translateX(-14.2857%); }
+    33.33%, 46.67%  { transform: translateX(-28.5714%); }
+    50%, 63.33%     { transform: translateX(-42.8571%); }
+    66.67%, 80%     { transform: translateX(-57.1429%); }
+    83.33%, 96.67%  { transform: translateX(-71.4286%); }
+    100%            { transform: translateX(-85.7143%); }   /* kopya = birinci şəkil, sonra sıçrayışsız başa qayıdır */
 }
 
-.slider i:hover {
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+    .slides {
+        animation: none;
+    }
 }
 
-.slider i svg {
-    width: 4rem;
-    height: 4rem;
-}
-
-#left {
-    left: 2%;
-}
-
-#right {
-    right: 2%;
-}
-
-
-/* ===== SLIDER ===== */
+/* ===== /SLIDER ===== */
 
 
 
@@ -1160,10 +1162,6 @@ header {
         border-radius: 12px
     }
 
-    .slider i svg {
-        width: 2.5rem;
-        height: 2.5rem
-    }
 }
 
 @media (max-width: 700px) {

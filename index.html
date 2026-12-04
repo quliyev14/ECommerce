@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>QuickBuy — Women, Men & Kids</title>
 
-    <!-- Slider animasiyaları üçün (animate__ klasları) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- animate.css artıq lazım deyil: slider animasiyası indi CSS-dədir -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -88,21 +87,21 @@
         </header>
     </div>
 
-    <!-- SLIDER (artıq "container" yox, öz "slider" klası var) -->
-    <section class="slider" onmousemove="MouseMove()" onmouseout="MouseOut()">
-        <i id="left" onclick="left()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M0 0h24v24H0z" fill="none" />
-                <path fill="rgb(255,255,255)" d="m14 17l-5-5l5-5z" />
-            </svg>
-        </i>
-        <img class="animate__animated animate__bounce animate__lightSpeedInRight" src="images/1.jpg" id="myimg">
-        <i id="right" onclick="right()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M0 0h24v24H0z" fill="none" />
-                <path fill="rgb(255,255,255)" d="M10 17V7l5 5z" />
-            </svg>
-        </i>
+    <!-- SLIDER
+         Tam CSS ilə işləyir (JS yoxdur). Şəkillər özü axır, mouse üstünə gələndə dayanır.
+         DİQQƏT: sonuncu slide birincinin kopyasıdır (döngü sıçramasın deyə).
+         Şəkil sayını dəyişsən, style.css-dəki "SLIDER" bölməsindəki qeydə bax. -->
+    <section class="slider" aria-label="Campaigns">
+        <div class="slides">
+            <div class="slide"><img src="slide/12441.jpg" alt="Campaign 1"></div>
+            <div class="slide"><img src="slide/12442.jpg" alt="Campaign 2" loading="lazy"></div>
+            <div class="slide"><img src="slide/12443.jpg" alt="Campaign 3" loading="lazy"></div>
+            <div class="slide"><img src="slide/12444.jpg" alt="Campaign 4" loading="lazy"></div>
+            <div class="slide"><img src="slide/12445.jpg" alt="Campaign 5" loading="lazy"></div>
+            <div class="slide"><img src="slide/12446.jpg" alt="Campaign 6" loading="lazy"></div>
+            <!-- birincinin kopyası -->
+            <div class="slide" aria-hidden="true"><img src="slide/12441.jpg" alt=""></div>
+        </div>
     </section>
 
     <!-- BRANDS MARQUEE (hələlik yazı ilə; sonra loqo şəkilləri qoyarıq) -->
@@ -120,8 +119,8 @@
                     class="brand-item">GUCCI</span></div>
         </div>
     </section>
-
-    <!-- PRODUCTS (aralarına avtomatik banner qoyulur) -->
+ 
+    <!-- PRODU CTS (aralarına avtomatik banner qoyulur) -->
     <section class="products-container" id="products-container">
         <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
         <div class="products-list" id="products"></div>
@@ -170,6 +169,21 @@
             <p>© <span id="year">2026</span> QuickBuy. Bütün hüquqlar qorunur.</p>
         </div>
     </footer>
+
+
+    <template id="product-template">
+        <div class="product-card">
+            <img class="pc-image">
+            <h3 class="pc-tag"></h3>
+            <p class="pc-name"></p>
+            <h4 class="pc-price"></h4>
+            <p class="pc-category"></p>
+            <p class="stock pc-stock"></p>
+            <div class="product-features pc-features"></div>
+            <button type="button" class="basket-btn pc-basket"></button>
+            <button type="button" class="favorite-btn pc-fav"></button>
+        </div>
+    </template>
 
     <script src="index.js" defer></script>
 </body>

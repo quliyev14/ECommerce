@@ -7,7 +7,7 @@
    2. Yaddaş (localStorage)
    3. Səhifəni tanımaq və kiçik köməkçilər
    4. Axtarış xanasında yazı effekti
-   5. Slide (şəkillər)
+   5. (Slide tam CSS-ə köçürüldü, JS-də yoxdur)
    6. Məhsulları yükləmək
    7. Məhsulları ekrana çıxarmaq
    8. Axtarış
@@ -176,97 +176,6 @@ function StartPlaceholder() {
             }
         }
     }, 100);
-}
-
-
-/* ===== 5. SLIDE (ŞƏKİLLƏR) ===== */
-
-const slideImages = ["12441.jpg", "12442.jpg", "12443.jpg", "12444.jpg", "12445.jpg", "12446.jpg"];
-let currentSlide = 0;       // hazırkı şəklin nömrəsi (0-dan başlayır)
-let slideTimer = null;      // avtomatik dəyişmə taymeri
-let slideImage = null;
-let leftButton = null;
-let rightButton = null;
-
-// Hazırkı şəkli göstərir, lazım olmayan oxu gizlədir
-function ShowSlide() {
-    slideImage.src = "slide/" + slideImages[currentSlide];
-
-    if (leftButton) {
-        if (currentSlide === 0) {
-            leftButton.style.display = "none";
-        } else {
-            leftButton.style.display = "inline-block";
-        }
-    }
-    if (rightButton) {
-        if (currentSlide === slideImages.length - 1) {
-            rightButton.style.display = "none";
-        } else {
-            rightButton.style.display = "inline-block";
-        }
-    }
-}
-
-// Sol ox: əvvəlki şəkil
-function left() {
-    if (!slideImage) return;
-    if (currentSlide > 0) {
-        currentSlide--;
-    }
-    ShowSlide();
-}
-
-// Sağ ox: növbəti şəkil
-function right() {
-    if (!slideImage) return;
-    if (currentSlide < slideImages.length - 1) {
-        currentSlide++;
-    }
-    ShowSlide();
-}
-
-// Hər 3 saniyədən bir şəkli özü dəyişir
-function AutoSlide() {
-    if (!slideImage) return;
-    clearInterval(slideTimer);
-
-    slideTimer = setInterval(function () {
-        // Əvvəlcə şəkil sola çıxır
-        slideImage.classList.remove("animate__lightSpeedInRight");
-        slideImage.classList.add("animate__lightSpeedOutLeft");
-
-        // 1 saniyədən sonra yeni şəkil sağdan gəlir
-        setTimeout(function () {
-            currentSlide++;
-            if (currentSlide >= slideImages.length) {
-                currentSlide = 0;
-            }
-            ShowSlide();
-            slideImage.classList.remove("animate__lightSpeedOutLeft");
-            slideImage.classList.add("animate__lightSpeedInRight");
-        }, 1000);
-    }, 3000);
-}
-
-// Mouse şəklin üstünə gələndə dayandırır
-function MouseMove() {
-    clearInterval(slideTimer);
-}
-
-// Mouse çıxanda yenidən başladır
-function MouseOut() {
-    AutoSlide();
-}
-
-// Slide-ı hazırlayır (yalnız şəkil olan səhifədə işləyir)
-function SetupSlide() {
-    slideImage = document.getElementById("myimg");
-    leftButton = document.getElementById("left");
-    rightButton = document.getElementById("right");
-    if (!slideImage) return;
-    ShowSlide();
-    AutoSlide();
 }
 
 
@@ -462,6 +371,85 @@ function ShowProducts(list) {
         html += ProductCard(list[i]);
     }
     productsContainer.innerHTML = html;
+}
+
+
+/* ----- TEMPLATE VERSİYASI (əlavə) -----
+   Yuxarıdakı köhnə funksiyalara toxunulmayıb.
+   HTML-dəki <template id="product-template">-i kopyalayıb doldurur.
+   İstifadə etmək üçün: ShowProducts əvəzinə ShowProductsFromTemplate(list) çağır. */
+
+// Bir məhsul kartı hazırlayır (template-dən)
+function ProductCardFromTemplate(product) {
+    const template = document.getElementById("product-template");
+    if (!template) return null;
+
+    const card = template.content.firstElementChild.cloneNode(true);
+
+    card.querySelector(".pc-tag").textContent = product.gender + " · " + product.sub;
+    card.querySelector(".pc-name").textContent = product.name;
+    card.querySelector(".pc-price").textContent = product.price + " " + product.currency;
+    card.querySelector(".pc-category").textContent = "Category: " + product.category;
+
+    const image = card.querySelector(".pc-image");
+    image.src = product.image;
+    image.alt = product.name;
+
+    const stock = card.querySelector(".pc-stock");
+    if (product.inStock) {
+        stock.textContent = "In Stock";
+        stock.classList.add("stock-in");
+    } else {
+        stock.textContent = "Out of Stock";
+        stock.classList.add("stock-out");
+        card.classList.add("out-of-stock");
+    }
+
+    const featuresBox = card.querySelector(".pc-features");
+    if (product.features) {
+        for (const key in product.features) {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = key + ":";
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(" " + product.features[key]));
+            featuresBox.appendChild(p);
+        }
+    }
+
+    const basketButton = card.querySelector(".pc-basket");
+    basketButton.dataset.basket = product.id;
+    basketButton.textContent = BasketLabel(product);
+    basketButton.disabled = !product.inStock;
+    basketButton.addEventListener("click", function () {
+        AddBasket(product.id);
+    });
+
+    const favButton = card.querySelector(".pc-fav");
+    favButton.dataset.fav = product.id;
+    favButton.textContent = FavLabel(product.id);
+    favButton.addEventListener("click", function () {
+        AddFavorite(product.id);
+    });
+
+    return card;
+}
+
+// Siyahıdakı bütün məhsulları template ilə ekrana çıxarır
+function ShowProductsFromTemplate(list) {
+    if (!productsContainer) return;
+
+    if (list.length === 0) {
+        productsContainer.innerHTML = `<div class="no-results">No products found.</div>`;
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < list.length; i++) {
+        fragment.appendChild(ProductCardFromTemplate(list[i]));
+    }
+    productsContainer.innerHTML = "";
+    productsContainer.appendChild(fragment);
 }
 
 
@@ -1170,7 +1158,7 @@ function SetupCatalogMenu() {
         }
     });
 }
-
+ 
 
 /* ===== 14. PROQRAMI BAŞLATMAQ ===== */
 
@@ -1186,7 +1174,6 @@ function StartApp() {
     SetupTheme();
     SetupSearch();
     StartPlaceholder();
-    SetupSlide();
     SetupCatalogMenu();
     UpdateCounts();
 
