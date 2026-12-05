@@ -13,7 +13,7 @@
    8. Axtarış
    9. Səbət və sevimlilər (əlavə et / sil)
    10. Favorites səhifəsi
-   11. Basket səhifəsi
+   11. Basket səhifəsi (promo kod daxil)
    12. Tema (Dark / Light)
    13. Kataloq menyusu
    14. Proqramı başlatmaq
@@ -66,10 +66,8 @@ function WriteStorage(key, value) {
     }
 }
 
-// Səbət: { "1": 2, "3": 1 }  →  1 nömrəli məhsuldan 2 ədəd, 3 nömrəlidən 1 ədəd
 let basketItems = ReadStorage("quickbuy-basket", {});
 
-// Sevimlilər: ["1", "4", "7"]  →  sevimli məhsulların nömrələri
 let favoriteIds = ReadStorage("quickbuy-favs", []);
 if (!Array.isArray(favoriteIds)) {
     favoriteIds = [];
@@ -79,6 +77,15 @@ favoriteIds = favoriteIds.map(String);
 
 // Alışdan sonra qalan say: { "2": 7, "5": 0 }
 let stockData = ReadStorage("quickbuy-stock", {});
+
+// Promo kodlar: kod → endirim faizi
+const promo_codes = {
+    "STEPIT20": 20,
+    "STEPIT50": 50
+};
+
+// Tətbiq olunmuş promo kod (yoxdursa null)
+let appliedPromo = ReadStorage("quickbuy-promo", null);
 
 
 
@@ -90,15 +97,12 @@ let stockData = ReadStorage("quickbuy-stock", {});
 
 // Hansı səhifədəyik?
 function FindPage() {
-    // Əgər <body data-page="basket"> yazılıbsa, onu götür
     if (document.body.dataset.page) {
         return document.body.dataset.page;
     }
-    // basket-root elementi varsa, bu basket səhifəsidir
     if (document.getElementById("basket-root")) {
         return "basket";
     }
-    // Fayl adına bax
     if (location.pathname.indexOf("basket") !== -1) {
         return "basket";
     }
@@ -744,6 +748,25 @@ function RenderBasket() {
         delivery = 0;
     }
 
+    // Promo kod endirimi
+    let discountPercent = 0;
+    let discount = 0;
+    if (appliedPromo && promo_codes.hasOwnProperty(appliedPromo)) {
+        discountPercent = promo_codes[appliedPromo];
+        discount = subtotal * discountPercent / 100;
+    }
+    const total = subtotal - discount + delivery;
+
+    let discountHTML = "";
+    if (discount > 0) {
+        discountHTML = `
+            <div class="summary-row promo-row">
+                <span>Discount (${appliedPromo} · −${discountPercent}%)</span>
+                <span>−${discount.toFixed(2)} ${currency}</span>
+            </div>
+        `;
+    }
+
     sub.textContent = count + " item(s)";
 
     // Hər məhsul üçün bir sətir
@@ -781,17 +804,27 @@ function RenderBasket() {
             <div>${productsHTML}</div>
             <aside class="summary">
                 <h2>Order summary</h2>
+
+                <div class="promo-box">
+                    <input type="text" id="promo-input" placeholder="Promo code"
+                           value="${appliedPromo || ""}" autocomplete="off"
+                           aria-label="Promo code">
+                    <button type="button" class="promo-btn" onclick="ApplyPromo()">Apply</button>
+                </div>
+                <p class="promo-message" id="promo-message"></p>
+
                 <div class="summary-row">
                     <span>Subtotal</span>
                     <span>${subtotal} ${currency}</span>
                 </div>
+                ${discountHTML}
                 <div class="summary-row">
                     <span>Delivery</span>
                     <span>${deliveryText}</span>
                 </div>
                 <div class="summary-row summary-total">
                     <span>Total</span>
-                    <span>${subtotal + delivery} ${currency}</span>
+                    <span>${total.toFixed(2)} ${currency}</span>
                 </div>
                 <button type="button" class="checkout-btn" onclick="Buy()">Buy</button>
                 <button type="button" class="clear-btn" onclick="ClearBasket()">Clear basket</button>
@@ -799,6 +832,36 @@ function RenderBasket() {
             </aside>
         </div>
     `;
+}
+
+// Apply düyməsi: promo kodu yoxlayır və tətbiq edir
+function ApplyPromo() {
+    const input = document.getElementById("promo-input");
+    const code = input ? input.value.trim().toUpperCase() : "";
+
+    let message = "";
+    let ok = false;
+
+    if (code === "") {
+        appliedPromo = null;
+        message = "Enter a promo code.";
+    } else if (promo_codes.hasOwnProperty(code)) {
+        appliedPromo = code;
+        ok = true;
+        message = "Promo code applied: " + promo_codes[code] + "% off.";
+    } else {
+        appliedPromo = null;
+        message = "Invalid promo code.";
+    }
+
+    WriteStorage("quickbuy-promo", appliedPromo);
+    RenderBasket();   // səhifəni yenidən çəkir, endirim sətri görünür
+
+    const note = document.getElementById("promo-message");
+    if (note) {
+        note.textContent = message;
+        note.className = "promo-message " + (ok ? "promo-ok" : "promo-error");
+    }
 }
 
 // Səbətdə sayı dəyişir (+1 və ya -1)
@@ -833,6 +896,8 @@ function RemoveFromBasket(id) {
 // Səbəti tam boşaldır
 function ClearBasket() {
     basketItems = {};
+    appliedPromo = null;
+    WriteStorage("quickbuy-promo", null);
     SaveAll();
     UpdateCounts();
     RenderBasket();
@@ -864,6 +929,8 @@ function Buy() {
 
     // Səbəti təmizlə
     basketItems = {};
+    appliedPromo = null;
+    WriteStorage("quickbuy-promo", null);
     SaveAll();
     UpdateCounts();
 
@@ -1143,7 +1210,6 @@ function SetupCatalogMenu() {
         ConnectNavButton(navButtons[i]);
     }
 
-    // Mouse menyuya qayıdanda bağlanmasın, çıxanda 0.2 saniyədən sonra bağlansın
     host.addEventListener("mouseenter", function () {
         clearTimeout(closeTimer);
     });
@@ -1158,7 +1224,7 @@ function SetupCatalogMenu() {
         }
     });
 }
- 
+
 
 /* ===== 14. PROQRAMI BAŞLATMAQ ===== */
 
