@@ -28,9 +28,6 @@
             <div class="search-container">
                 <input type="text" placeholder="Search..." id="search-input" autocomplete="off"
                     aria-label="Search products">
-                <!-- <button id="search-button" type="button" title="Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-                </button> -->
             </div>
 
             <!-- HEADER RIGHT -->
@@ -60,27 +57,11 @@
                     </svg>
                     <span>Basket <b id="basket-count">0</b></span>
                 </a>
-
-                <!-- DARK / LIGHT -->
-                <button id="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="5" />
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                    <span id="theme-label">Light</span>
+                <button id="theme-btn" aria-label="Switch theme">
+                    🌙
                 </button>
+
+
             </div>
 
         </header>
@@ -136,6 +117,132 @@
             <p>© <span id="year">2026</span> QuickBuy. Bütün hüquqlar qorunur.</p>
         </div>
     </footer>
+
+    <!-- ===== TEMPLATES (JS bunları klonlayıb data-f yerlərini doldurur) ===== -->
+
+    <!-- Boş səbət / uğurlu alış mesajı -->
+    <template id="tpl-empty">
+        <div class="empty-state">
+            <span data-f="msg"></span>
+            <br>
+            <a href="index.html">Continue shopping</a>
+        </div>
+    </template>
+
+    <!-- Səbət səhifəsinin ümumi quruluşu: sol tərəf məhsullar, sağ tərəf xülasə -->
+    <template id="tpl-basket-layout">
+        <div class="basket-layout">
+            <div data-rows></div>
+
+            <aside class="summary">
+                <h2>Order summary</h2>
+
+                <div class="promo-box">
+                    <input type="text" id="promo-input" placeholder="STEPIT50 or STEPIT20" autocomplete="off"
+                        aria-label="Promo code">
+                    <button type="button" class="promo-btn" data-act="promo">Apply</button>
+                </div>
+                <p class="promo-message" id="promo-message"></p>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span data-f="subtotal"></span>
+                </div>
+                <div class="summary-row promo-row">
+                    <span data-f="discountLabel"></span>
+                    <span data-f="discount"></span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span data-f="delivery"></span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span data-f="total"></span>
+                </div>
+
+                <button type="button" class="checkout-btn" data-act="buy">Buy</button>
+                <button type="button" class="clear-btn" data-act="clear">Clear basket</button>
+                <p class="summary-note" id="summary-note"></p>
+            </aside>
+        </div>
+    </template>
+
+
+
+
+    <template id="tpl-basket-row">
+        <div class="basket-row">
+            <img src="" alt="">
+            <div class="br-info">
+                <span class="tag" data-f="tag"></span>
+                <h3 data-f="name"></h3>
+                <p data-f="each"></p>
+            </div>
+            <div class="qty">
+                <button type="button" data-act="dec" aria-label="Decrease">−</button>
+                <span data-f="qty"></span>
+                <button type="button" data-act="inc" aria-label="Increase">+</button>
+            </div>
+            <div class="br-price" data-f="rowTotal"></div>
+            <button type="button" class="remove" data-act="remove" aria-label="Remove">✕</button>
+        </div>
+    </template>
+
+
+
+
+
+    <template id="template-form">
+        <div class="template-form-container">
+            <form action="" method="post">
+                <label for="first-name">Name</label>
+                <input type="text" name="firstName" id="first-name" placeholder="Please name enter: " required>
+
+                <label for="last-name">Surname</label>
+                <input type="text" name="lastName" id="last-name" placeholder="Please surname enter: " required>
+
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" placeholder="nümunə@mail.com" required>
+
+                <label for="phone">Phone</label>
+                <input type="tel" name="phone" id="phone" placeholder="+994 50 123 45 67" pattern="[+]?[0-9\s\-]{9,15}"
+                    required>
+
+                <label for="address">Location</label>
+                <input type="text" name="address" id="address" placeholder="City, streets, home" required>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <div class="template-histroy-container">
+            <h3>History</h3>
+            <ul class="history-list">
+
+                <li class="history-item">
+                    <span class="history-name">Name surname</span>
+                    <span class="history-date">07.12.2026</span>
+                </li>
+            </ul>
+            <p class="history-empty" hidden>Hələ heç nə yoxdur.</p>
+        </div>
+    </template>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- notifications -->
+    <div id="toast" popover="manual" role="status"></div>
 
     <script src="index.js" defer></script>
 </body>

@@ -21,7 +21,6 @@
                 <nav class="main-nav" id="main-nav" aria-label="Main">
                     <button type="button" data-main="Women" aria-expanded="false">Women</button>
                     <button type="button" data-main="Men" aria-expanded="false">Men</button>
-                    <button type="button" data-main="Kids" aria-expanded="false">Kids</button>
                 </nav>
             </catalog-menu>
 
@@ -31,7 +30,7 @@
                     aria-label="Search products">
             </div>
 
-            
+
             <!-- HEADER RIGHT -->
             <div class="header-right">
                 <a href="index-signin.html" id="account" title="Account" target="_blank">
@@ -59,29 +58,10 @@
                     </svg>
                     <span>Basket <b id="basket-count">0</b></span>
                 </a>
-
-                <!-- DARK / LIGHT -->
-                <button id="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="5" />
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                    <span id="theme-label">Light</span>
+                <button id="theme-btn" aria-label="Switch theme">
+                    🌙
                 </button>
             </div>
-
         </header>
     </div>
 
@@ -100,6 +80,7 @@
             <div class="slide"><img src="slide/12445.jpg" alt="Campaign 5" loading="lazy"></div>
             <div class="slide"><img src="slide/12446.jpg" alt="Campaign 6" loading="lazy"></div>
 
+    
             <div class="slide" aria-hidden="true"><img src="slide/12441.jpg" alt=""></div>
             <div class="slide" aria-hidden="true"><img src="slide/12442.jpg" alt=""></div>
         </div>
@@ -115,14 +96,16 @@
                     class="brand-item">NIKE</span><span class="brand-item">ADIDAS</span><span
                     class="brand-item">MANGO</span><span class="brand-item">PUMA</span><span
                     class="brand-item">LEVI'S</span><span class="brand-item">GUCCI</span></div>
-            <!-- Birinci qrupun eynisi (döngünün sıçramaması üçün) -->
-            <div class="brands-group" aria-hidden="true"><span class="brand-item">ZARA</span><span
+
+                    <div class="brands-group" aria-hidden="true"><span class="brand-item">ZARA</span><span
                     class="brand-item">H&amp;M</span><span class="brand-item">NIKE</span><span
                     class="brand-item">ADIDAS</span><span class="brand-item">MANGO</span><span
                     class="brand-item">PUMA</span><span class="brand-item">LEVI'S</span><span
                     class="brand-item">GUCCI</span></div>
         </div>
     </section>
+
+
 
     <section class="products-container" id="products-container">
         <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
@@ -187,6 +170,35 @@
             <button type="button" class="favorite-btn pc-fav"></button>
         </div>
     </template>
+
+
+
+
+
+    <!-- DIALOG -->
+    <dialog id="product-dialog" class="product-dialog">
+        <form method="dialog">
+            <button class="dialog-close" aria-label="Close">X</button>
+        </form>
+
+        <div class="dialog-body">
+            <img class="pd-image" src="" alt="">
+            <h3 class="pd-tag"></h3>
+            <p class="pd-name"></p>
+            <h4 class="pd-price"></h4>
+            <p class="pd-category"></p>
+            <p class="stock pd-stock"></p>
+            <div class="product-features pd-features"></div>
+
+            <button type="button" class="basket-btn" id="pd-basket"></button>
+            <button type="button" class="favorite-btn" id="pd-fav"></button>
+        </div>
+    </dialog>
+
+
+
+    <div id="toast" popover="manual" role="status"></div>
+
 
     <script src="index.js" defer></script>
 </body>

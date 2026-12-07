@@ -25,11 +25,9 @@ body {
     align-items: center;
 }
 
-
 :root {
     --text: rgba(211, 0, 0)
 }
-
 
 .form {
     width: 100%;

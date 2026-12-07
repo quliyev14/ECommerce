@@ -389,14 +389,6 @@ header {
 
 
 
-
-
-/* ===== SLIDER =====
-   Tam CSS: JS və düymə yoxdur. 7 slide (6 şəkil + birincinin kopyası) yan-yana düzülüb,
-   @keyframes zolağı hər 3 saniyədən bir sola sürüşdürür. Mouse üstündə dayanır.
-   Zolaq eni = slide sayı x 100%  (7 x 100% = 700%), hər slide = 100% / 7.
-   Başqa say üçün: width, flex və keyframes-dəki -14.2857% addımını yenidən hesabla. */
-
 .slider {
     position: relative;
     width: 100%;
@@ -433,7 +425,6 @@ header {
     -webkit-user-drag: none;
 }
 
-/* Hər addım: ~2.4 saniyə dayanır, ~0.6 saniyə sürüşür */
 @keyframes slides-move {
     0%, 13.33%   { transform: translateX(0); }
     16.67%, 30%  { transform: translateX(-66.6667%); }
@@ -448,11 +439,7 @@ header {
     .slides { animation: none; }
 }
 
-/* ===== /SLIDER ===== */
 
-
-
-/* ===== BRANDS MARQUEE ===== */
 .brands-section {
     position: relative;
     width: 100%;
@@ -746,8 +733,7 @@ header {
     }
 }
 
-/* ===== MEHSUL SIRALARININ ARASINDAKI BANNER ===== */
-/* Hundurluyu deyismek ucun yalniz bu deyiseni deyis */
+
 :root {
     --banner-h: clamp(180px, 26vw, 340px)
 }
@@ -1268,5 +1254,353 @@ header {
     ::before {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important
+    }
+}
+
+
+
+
+
+
+
+
+/* toast */
+#toast {
+    position: fixed;
+
+    inset: auto 24px 24px auto;
+    margin: 0;
+
+    max-width: calc(100vw-48px);
+    padding: 16px 24px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+    background: #16a34a;
+
+    box-shadow: 0 10px 30px #00000030;
+}
+
+#toast[data-type="error"] {
+    background: #dc2626;
+}
+
+#toast[data-type="info"] {
+    background: #4f46e5;
+}
+
+#toast:popover-open {
+    animation: toast-in 0.3 ease;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.product-dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: min(480px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    background: #1e1e1e;
+    color: #fff;
+}
+
+.product-dialog::backdrop {
+    background: rgba(120, 120, 120, 0.65);
+    backdrop-filter: blur(2px);
+}
+
+.product-dialog .dialog-body { padding: 20px; }
+
+.product-dialog .pd-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.product-dialog .dialog-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 28px;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.product-dialog .basket-btn { background: #e53935; color: #fff; }
+
+body:has(dialog[open]) { overflow: hidden; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================================
+   MÜŞTƏRİ FORMASI VƏ TARİXÇƏ (template-form)
+   ===================================================================== */
+
+/* Forma göstəriləndə basket-root iki sütunlu olur: sol forma, sağ tarixçə */
+#basket-root:has(.template-form-container) {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ---------- Forma ---------- */
+.template-form-container {
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    animation: fadeUp .35s ease backwards;
+}
+
+.template-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-form-container label {
+    margin-top: 10px;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+.template-form-container input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font: 500 14px var(--font);
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.template-form-container input::placeholder {
+    color: var(--muted);
+    opacity: .7;
+}
+
+.template-form-container input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--red-soft);
+}
+
+/* İstifadəçi səhv yazıb çıxandan sonra qırmızı olur */
+.template-form-container input:user-invalid {
+    border-color: #ff4d4d;
+}
+
+.template-form-container button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, var(--red), var(--red-deep));
+    color: #fff;
+    font: 700 13px var(--font);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.template-form-container button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px var(--red-glow);
+}
+
+.template-form-container button[type="submit"]:active {
+    transform: scale(.97);
+}
+
+/* ---------- Tarixçə ---------- */
+.template-histroy-container {
+    position: sticky;
+    top: 20px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    animation: fadeUp .35s ease .1s backwards;
+}
+
+.template-histroy-container h3 {
+    margin-bottom: 14px;
+    font-size: 20px;
+    color: var(--strong);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+    transition: transform .25s var(--ease), border-color .25s;
+}
+
+.history-item:hover {
+    transform: translateX(4px);
+    border-color: var(--red);
+}
+
+.history-name {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.history-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.history-empty {
+    padding: 20px 10px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.history-empty[hidden] {
+    display: none;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 900px) {
+    #basket-root:has(.template-form-container) {
+        grid-template-columns: 1fr;
+    }
+
+    .template-histroy-container {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .template-form-container {
+        padding: 20px 16px;
     }
 }
