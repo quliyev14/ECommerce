@@ -1681,3 +1681,7 @@ body:has(dialog[open]) { overflow: hidden; }
     grid-column: 1 / -1;   /* iki sütunu tam tutur */
     width: 100%
 }
+
+
+
+

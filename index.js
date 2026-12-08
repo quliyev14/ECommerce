@@ -329,6 +329,7 @@ function productCard(p) {
     var stockClass = "stock stock-out";
     var stockText = "Out of Stock";
     var disabled = "disabled";
+    var dragAttr = "";    
 
     if (p.inStock) {
         cardClass = "product-card";
@@ -940,6 +941,7 @@ function createRow(item) {
 
     return row;
 }
+
 
 
 function renderBasket() {
