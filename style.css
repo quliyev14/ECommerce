@@ -1604,3 +1604,80 @@ body:has(dialog[open]) { overflow: hidden; }
         padding: 20px 16px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== PROMO KOD ===== */
+.promo-box {
+    display: grid;
+    grid-template-columns: 1fr auto;   /* input + Apply yuxarıda */
+    gap: 10px;
+    margin-bottom: 8px
+}
+
+.promo-box input {
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font: 500 14px var(--font);
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s
+}
+
+.promo-box input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--red-soft)
+}
+
+.promo-btn {
+    height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--red);
+    color: #fff;
+    font: 700 13px var(--font);
+    letter-spacing: .4px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .25s, transform .25s var(--ease), box-shadow .25s
+}
+
+.promo-btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--red-soft)
+}
+
+.promo-btn:active {
+    transform: scale(.97)
+}
+
+.promo-btn:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px
+}
+
+/* Clear promocode: aşağıda, tam en, eyni qırmızı rəng */
+.promo-clear {
+    grid-column: 1 / -1;   /* iki sütunu tam tutur */
+    width: 100%
+}
